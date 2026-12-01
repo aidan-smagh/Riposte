@@ -73,7 +73,6 @@ public class GameManager : MonoBehaviour
             Fighter f = fighter.GetComponent<Fighter>();
             if (f.stocks == 0)
             {
-                Debug.Log("game over");
                 Time.timeScale = 0;
             }
         }
@@ -93,7 +92,6 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Time has run out!");
             timeRemaining = 0;
             isTimerRunning = false;
             //DisplayTime(timeRemaining);

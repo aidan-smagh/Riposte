@@ -110,7 +110,7 @@ public class Fighter : MonoBehaviour
         if (blockStatus == true) {
             moveDamage = moveDamage * damageReduction;
         } 
-        Debug.Log(move);
+        
         KnockbackData payload = new KnockbackData 
         { 
             d = moveDamage,

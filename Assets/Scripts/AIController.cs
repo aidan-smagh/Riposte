@@ -28,7 +28,6 @@ public class AIController : MonoBehaviour
 
         if (attackTimer >= 2f)
         {
-            Debug.Log("attack");
             aiInput.PressAttack();
             attackTimer = 0f;
         }

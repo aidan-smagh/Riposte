@@ -26,6 +26,8 @@ public class GroundedState : IFighterState
         currentLocomotion = LocomotionState.None;
         fc.fighter.moveSet.numJumps = 1;
         fc.fighter.knockbackVelocity = Vector2.zero;
+        fc.canTurn = true;
+        fc.canMove = true;
     }
 
     public void Tick(FighterController fc)
@@ -137,6 +139,7 @@ public class GroundedState : IFighterState
 
     private void HandleMove(FighterController fc)
     {   
+        if (!fc.canMove) return;
         Vector3 inputMovement = new Vector3(fc.HorizontalInput, 0, 0) * fc.fighter.moveSet.runSpeed;
         Vector3 knockback = new Vector3(fc.fighter.knockbackVelocity.x, fc.fighter.knockbackVelocity.y, 0f);
         Vector3 motion = inputMovement + fc.velocity + knockback;

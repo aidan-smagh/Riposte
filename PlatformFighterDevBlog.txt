@@ -293,6 +293,10 @@ Each moveData has a hitboxes field which acts as an index into the fighters hitb
 	Will also make it easier to handle the hitboxes for when separate fighters are allowed
 Fixed small momentum bug after a hit fighter hits the stage
 	Set their knockback velocity on enter in the groundedstate
+
+Day 38 (11/30/26): Back from Thanksgiving break feeling refreshed and motivated.
+Updated the repo name and Readme to reflect the current state of the game
+Working on some polish so the game has a better feel before i start expanding things again
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 
@@ -379,6 +383,8 @@ The thing that reinforces the feeling of a fighter getting hit is the over the t
 Replace AssetStore assets with my own art:
 	Skybox
 	Ground and stoneruins textures
+Create a GroundedAttack state and an AerialAttackState and jump to those states in StartAttack()
+Make the attacks follow the frame data instead of just enabling the hitboxes on move start
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Knockback information:

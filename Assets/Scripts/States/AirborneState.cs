@@ -23,6 +23,7 @@ public class AirborneState : IFighterState
 
         fc.animator.Play("Jump", 0, 0f);
         fc.canTurn = false;
+        fc.canMove = true;
     }
 
     public void Tick(FighterController fc)

@@ -52,6 +52,7 @@ public class FighterController : MonoBehaviour
     public bool IsGrounded => CastDown(combinedMask, out _);
 
     public bool canTurn;
+    public bool canMove;
 
     void Awake()
     {
@@ -71,6 +72,8 @@ public class FighterController : MonoBehaviour
         fighter = GetComponent<Fighter>();
         currentJumps = fighter.moveSet.numJumps;
 
+        canMove = true;
+
         var oc = new AnimatorOverrideController(baseController);
         animator.runtimeAnimatorController = oc;
         ApplyAnimationOverrides(oc);
@@ -81,7 +84,6 @@ public class FighterController : MonoBehaviour
     void Update()
     {
         ReadHorizontalState();
-        //if (!isPlayerControlled && !fighter.knockbackVelocity.Equals(Vector2.zero)) Debug.Log(fighter.knockbackVelocity);
         UpdatePlatformPassThrough();
         currentState.Tick(this);
     }
@@ -226,6 +228,13 @@ public class FighterController : MonoBehaviour
         }
         fighter.ClearHitTargets();
         animator.Play(move.moveName, 0, 0f);
+        clearVelocity();
+        canMove = false;
+    }
+
+    public void clearVelocity()
+    {
+        velocity = Vector2.zero;
     }
 
     private void ApplyAnimationOverrides(AnimatorOverrideController oc)
