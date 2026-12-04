@@ -36,7 +36,7 @@ public class AirborneState : IFighterState
         if (fc.Input.AttackPressed)
         {
             MoveData move = fc.fighter.moveSet.aerials[(int)AttackLookup(fc.Input.Move, fc)];
-            fc.StartAttack(move);
+            fc.ChangeState(new AerialAttackState(move));
         }
 
         if (fc.Input.JumpDown && fc.currentJumps > 0)
@@ -68,7 +68,7 @@ public class AirborneState : IFighterState
     public void Exit(FighterController fc)
     {
         fc.velocity.x = 0f;
-        fc.velocity.y = -5f;
+        //fc.velocity.y = -5f;
         fc.currentJumps = fc.fighter.moveSet.numJumps;
         fc.canTurn = true;
     }

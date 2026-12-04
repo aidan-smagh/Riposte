@@ -1634,7 +1634,7 @@ MonoBehaviour:
   gravity: -20
   decayRate: 0.15
   knockbackVelocity: {x: 0, y: 0}
-  currentPercent: 0
+  currentPercent: 100
   stocks: 3
   spawnPoint: {fileID: 1192005608}
   moveSet: {fileID: 11400000, guid: ed27db8f543f80e4fabbab0783229f5d, type: 2}
@@ -1674,6 +1674,7 @@ MonoBehaviour:
   fighter: {fileID: 1076516463}
   ignoredPlatform: {fileID: 0}
   canTurn: 0
+  canMove: 0
 --- !u!54 &1076516465
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1742,7 +1743,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 2.11
-  m_Radius: 0.54
+  m_Radius: 0.27
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.0001
@@ -2986,10 +2987,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stage
       objectReference: {fileID: 0}
+    - target: {fileID: 3409056093929343697, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3864883996685972448, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: -5495902117074765545, guid: aef53002398151e4991147eb800a307b, type: 3}
+    - target: {fileID: 5089662011542612646, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5999989626543497037, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3043,6 +3052,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2161411607586756484, guid: 5db8eb796121e0f49b3462103999d050, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8506628714398938122, guid: 5db8eb796121e0f49b3462103999d050, type: 3}
       propertyPath: m_Name
       value: SwordGuy

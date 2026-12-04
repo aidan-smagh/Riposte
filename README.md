@@ -16,7 +16,7 @@ The fighter's color shows its current state: green is grounded and blue is airbo
 - **Directional attacks**, with smash vs. tilt decided by stick magnitude
 - **Shared input interface**, so human players (GameCube controller with tuned analog deadzones) and a CPU opponent drive fighters through the same code path
 - **Data-driven fighters**: moves, movesets, and stats live in ScriptableObjects, and per-fighter animations swap in through Animator Override Controllers
-- -**Parry system**: pressing Block at the correct time will offset damage and knockback calculation
+- **Parry system**: pressing Block at the correct time will offset damage and knockback calculation
 
 ## Architecture
 

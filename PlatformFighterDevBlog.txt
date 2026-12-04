@@ -297,6 +297,13 @@ Fixed small momentum bug after a hit fighter hits the stage
 Day 38 (11/30/26): Back from Thanksgiving break feeling refreshed and motivated.
 Updated the repo name and Readme to reflect the current state of the game
 Working on some polish so the game has a better feel before i start expanding things again
+
+Day 39 (12/3/26):
+Created skeletons for the GroundedAttackState and AerialAttackState FighterControls
+
+Day 40 (12/4/26):
+Fully migrated attack logic from Grounded and Airborne states to the new attack states
+	Need to redo the logic for exiting and entering states to fix new states
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 

@@ -229,7 +229,9 @@ public class FighterController : MonoBehaviour
         fighter.ClearHitTargets();
         animator.Play(move.moveName, 0, 0f);
         clearVelocity();
-        canMove = false;
+
+        // if (IsGrounded) ChangeState(new GroundedAttackState());
+        // else ChangeState(new AerialAttackState());
     }
 
     public void clearVelocity()

@@ -106,7 +106,7 @@ public class GroundedState : IFighterState
         if (fc.Input.AttackPressed)
         {
             MoveData move = fc.fighter.moveSet.groundAttacks[(int)AttackLookup(fc.Input.Move, fc)];
-            fc.StartAttack(move);
+            fc.ChangeState(new GroundedAttackState(move));
         }
 
         if (fc.Input.GrabPressed)
