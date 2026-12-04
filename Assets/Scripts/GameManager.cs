@@ -12,7 +12,7 @@ public class GameManager : MonoBehaviour
     private FighterControls controls;
     private bool isPaused = false;
 
-    private const int targetFPS = 120;
+    private const int targetFPS = 60;
 
     TextMeshProUGUI timerTmpText;
 

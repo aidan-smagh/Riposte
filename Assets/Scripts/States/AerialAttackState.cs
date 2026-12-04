@@ -3,11 +3,18 @@ using UnityEngine;
 public class AerialAttackState : IFighterState
 {
     MoveData move;
+    int startupFrames;
+    int activeFrames;
+    int endLagFrames;
+    int currentFrameCount = 0;
     private float horizontalInputDampening = 0.75f;
 
     public AerialAttackState(MoveData move)
     {
         this.move = move;
+        this.startupFrames = move.startupTime;
+        this.activeFrames = move.activeTime;
+        this.endLagFrames = move.endLag;
     }
 
     public void Enter(FighterController fc)
@@ -15,10 +22,6 @@ public class AerialAttackState : IFighterState
         fc.DebugColor(Color.white);
         fc.canTurn = false;
 
-        foreach (int i in move.hitboxIndices)
-        {
-            fc.hitboxes[i].Activate(move);
-        }
         fc.fighter.ClearHitTargets();
         fc.animator.Play(move.moveName, 0, 0f);
         fc.clearVelocity();
@@ -26,14 +29,6 @@ public class AerialAttackState : IFighterState
 
     public void Tick(FighterController fc)
     {
-        Debug.Log(move);
-
-        if (fc.IsGrounded && fc.velocity.y <= 0f)
-        {
-            fc.ChangeState(new GroundedState());
-            return;
-        }
-
         if (fc.Input.FastFallPressed)
         {  
             float currentGravity = fc.velocity.y < 0 ? fc.fighter.gravity * fc.fighter.moveSet.fallMultiplier : fc.fighter.gravity;
@@ -45,6 +40,40 @@ public class AerialAttackState : IFighterState
         }
 
         HandleMove(fc);
+
+        if (currentFrameCount < startupFrames) 
+        {
+            currentFrameCount++;
+            return;
+        }
+        else if (currentFrameCount == startupFrames)
+        {
+            foreach (int i in move.hitboxIndices)
+            {
+                Debug.Log("activating hitboxes");
+                fc.hitboxes[i].Activate(move);
+            }
+        }
+        else if (currentFrameCount == activeFrames)
+        {
+            foreach (int i in move.hitboxIndices)
+            {
+                fc.hitboxes[i].Deactivate(move);
+            }
+        }
+        else if (currentFrameCount >= endLagFrames)
+        {
+            fc.ChangeState(new AirborneState(fc.facingRight));
+            return;
+        }
+
+        if (fc.IsGrounded && fc.velocity.y <= 0f)
+        {
+            fc.ChangeState(new GroundedState());
+            return;
+        }
+
+        currentFrameCount++;
     }
 
     public void Exit(FighterController fc)
@@ -53,6 +82,10 @@ public class AerialAttackState : IFighterState
         fc.velocity.y = -5f;
         fc.currentJumps = fc.fighter.moveSet.numJumps;
         fc.canTurn = true;
+        foreach (int i in move.hitboxIndices)
+        {
+            fc.hitboxes[i].Deactivate(move);
+        }
     }
 
     private void HandleMove(FighterController fc)

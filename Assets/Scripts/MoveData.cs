@@ -15,10 +15,10 @@ public class MoveData : ScriptableObject
     public float launchAngle;
 
     [Header("Timing")]
-    public float startupTime;
-    public float activeTime;
-    public float endLag;
-    public float hitstunInflicted;
+    public int startupTime;
+    public int activeTime;
+    public int endLag;
+    public int hitstunInflicted;
 
     [Header("Hitbox")]
     public int[] hitboxIndices;

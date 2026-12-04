@@ -3,10 +3,16 @@ using UnityEngine;
 public class GroundedAttackState : IFighterState
 {
     MoveData move;
+    int startupFrames;
+    int activeFrames;
+    int endLagFrames;
 
     public GroundedAttackState(MoveData move)
     {
         this.move = move;
+        this.startupFrames = move.startupTime;
+        this.activeFrames = move.activeTime;
+        this.endLagFrames = move.endLag;
     }
 
     public void Enter(FighterController fc)

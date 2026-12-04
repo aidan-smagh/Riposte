@@ -18,6 +18,11 @@ public class AttackHitbox : MonoBehaviour
         collider.enabled = true;
     }
 
+    public void Deactivate(MoveData currentMove)
+    {
+        collider.enabled = false;
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (other.transform.root == transform.root) return;
