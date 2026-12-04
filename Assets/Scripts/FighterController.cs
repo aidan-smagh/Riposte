@@ -220,20 +220,6 @@ public class FighterController : MonoBehaviour
         fighter.transform.rotation = Quaternion.Euler(0f, yAngle, 0f);
     }
 
-    public void StartAttack(MoveData move)
-    {
-        foreach (int i in move.hitboxIndices)
-        {
-            hitboxes[i].Activate(move);
-        }
-        fighter.ClearHitTargets();
-        animator.Play(move.moveName, 0, 0f);
-        clearVelocity();
-
-        // if (IsGrounded) ChangeState(new GroundedAttackState());
-        // else ChangeState(new AerialAttackState());
-    }
-
     public void clearVelocity()
     {
         velocity = Vector2.zero;
