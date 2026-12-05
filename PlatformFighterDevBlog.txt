@@ -316,6 +316,11 @@ Day 41 (12/5/26):
 Rework the rollState logic
 	Added a cooldown for consecutive rolls in both the groundedstate and blockstate
 	Added roll stats to movesetdata SO
+Added invulnerability to Rollstate
+	Flag lives on fighter.cs and is set on Enter and Exit in Rollstate
+	If a fighter is hit while invulnerable, AttackHitbox.cs will detect this and early return to avoid dealing damage or knockback
+	Also added it to OnLedgeState
+	Player flashes between white and gray when invulnerable
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 

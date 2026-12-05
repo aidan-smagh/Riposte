@@ -54,6 +54,8 @@ public class FighterController : MonoBehaviour
     public bool canTurn;
     public bool canMove;
 
+    private bool invulnerableFlash = false;
+
     void Awake()
     {
         controls = new FighterControls();
@@ -86,6 +88,12 @@ public class FighterController : MonoBehaviour
         ReadHorizontalState();
         UpdatePlatformPassThrough();
         currentState.Tick(this);
+
+        if (fighter.isInvulnerable)
+        {
+            invulnerableFlash = !invulnerableFlash;
+            DebugColor(invulnerableFlash ? Color.gray : Color.white);
+        }
     }
 
     public bool CastDown(int mask, out RaycastHit hit)

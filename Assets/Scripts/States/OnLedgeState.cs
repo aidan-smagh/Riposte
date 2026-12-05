@@ -17,17 +17,19 @@ public class OnLedgeState : IFighterState
         this.ledgePoint = ledgePoint;
         this.getUpPosition = getUpPosition;
     }
-    public void Enter(FighterController fighter)
+    public void Enter(FighterController fc)
     {
         currentLockInputFrames = 0;
-        fighter.velocity = Vector3.zero;
-        fighter.DebugColor(Color.orange);
+        fc.velocity = Vector3.zero;
+        fc.DebugColor(Color.orange);
         Vector3 pos = ledgePoint.position;
         pos.z = 0f;
-        fighter.transform.position = pos;
+        fc.transform.position = pos;
+
+        fc.fighter.isInvulnerable = true;
     }
 
-    public void Tick(FighterController fighter)
+    public void Tick(FighterController fc)
     {
         if (currentLockInputFrames <= maxLockInputFrames)
         {
@@ -35,42 +37,45 @@ public class OnLedgeState : IFighterState
             return;
         }
         
-        if (fighter.Input.JumpPressed)
+        if (fc.Input.JumpPressed)
         {
-            fighter.velocity.y = Mathf.Sqrt(fighter.fighter.moveSet.jumpHeight * -2f * fighter.fighter.gravity);
-            fighter.ChangeState(new AirborneState(fighter.facingRight));
+            fc.velocity.y = Mathf.Sqrt(fc.fighter.moveSet.jumpHeight * -2f * fc.fighter.gravity);
+            fc.ChangeState(new AirborneState(fc.facingRight));
             return;
         }
 
-        else if (fighter.Input.FastFallPressed)
+        else if (fc.Input.FastFallPressed)
         {
-            fighter.ChangeState(new AirborneState(fighter.facingRight));
+            fc.ChangeState(new AirborneState(fc.facingRight));
             return;
         }
 
-        else if (fighter.Input.BlockHeld)
+        else if (fc.Input.BlockHeld)
         {
             //roll logic here (use lerp)
-            fighter.ChangeState(new GroundedState());
+            fc.ChangeState(new GroundedState());
             return;
         }
         //get up
         bool getUpPressed = onRightSide
-            ? fighter.Controls.Player.Move.ReadValue<Vector2>().x < 0
-            : fighter.Controls.Player.Move.ReadValue<Vector2>().x > 0;
+            ? fc.Controls.Player.Move.ReadValue<Vector2>().x < 0
+            : fc.Controls.Player.Move.ReadValue<Vector2>().x > 0;
 
         if (getUpPressed)
         {
-            fighter.velocity = Vector3.zero;
-            fighter.Controller.enabled = false;
+            fc.velocity = Vector3.zero;
+            fc.Controller.enabled = false;
             Vector3 pos = getUpPosition.position;
             pos.z = 0f;
-            fighter.transform.position = pos;
-            fighter.Controller.enabled = true;
-            fighter.ChangeState(new GroundedState());
+            fc.transform.position = pos;
+            fc.Controller.enabled = true;
+            fc.ChangeState(new GroundedState());
             return;
         }
     }
 
-    public void Exit(FighterController fighter) { }
+    public void Exit(FighterController fc)
+    {
+        fc.fighter.isInvulnerable = false;
+    }
 }
