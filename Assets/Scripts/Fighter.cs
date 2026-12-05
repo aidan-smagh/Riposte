@@ -15,6 +15,8 @@ public class Fighter : MonoBehaviour
 
     private float damageReduction = 0.1f;
 
+    public bool isInvulnerable = false;
+
     public float currentPercent = 0f;
     public int stocks = 3;
     [SerializeField] private GameObject spawnPoint;

@@ -27,6 +27,8 @@ public class RollState : IFighterState
         endPos = startPos + Vector3.right * (direction * fc.fighter.moveSet.rollDistance);
 
         rollSpeed = fc.fighter.moveSet.rollSpeed;
+
+        fc.fighter.isInvulnerable = true;
     }
 
     public void Tick(FighterController fc)
@@ -48,6 +50,6 @@ public class RollState : IFighterState
 
     public void Exit(FighterController fc)
     {
-
+        fc.fighter.isInvulnerable = false;
     }
 }

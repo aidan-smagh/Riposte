@@ -31,7 +31,7 @@ public class AttackHitbox : MonoBehaviour
         
         Fighter target = other.gameObject.GetComponentInParent<Fighter>();
 
-        if (target == null) return;
+        if (target == null || target.isInvulnerable) return;
         if (fighter.HasAlreadyHit(target)) return;
 
         fighter.ReceiveHit(target, move);
