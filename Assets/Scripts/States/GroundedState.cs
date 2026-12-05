@@ -107,6 +107,7 @@ public class GroundedState : IFighterState
         {
             MoveData move = fc.fighter.moveSet.groundAttacks[(int)AttackLookup(fc.Input.Move, fc)];
             fc.ChangeState(new GroundedAttackState(move));
+            return;
         }
 
         if (fc.Input.GrabPressed)
@@ -116,20 +117,30 @@ public class GroundedState : IFighterState
             return;
         }
 
-        if (fc.Input.BlockHeld)
+        if (fc.Input.BlockHeld && Mathf.Abs(fc.Input.Move.x) < fc.fighter.rollThreshold)
         {
             fc.ChangeState(new BlockState());
+            return;
+        }
+        else if (fc.Input.BlockHeld && Mathf.Abs(fc.Input.Move.x) > fc.fighter.rollThreshold && fc.fighter.currentRollCooldown >= fc.fighter.rollCooldown)
+        {
+            fc.fighter.currentRollCooldown = 0;
+            fc.ChangeState(new RollState(fc.Input.Move.x));
+            return;
         }
 
         if (!fc.IsGrounded)
         {
             fc.ChangeState(new AirborneState(isFacingRight));
+            return;
         }
 
         if (fc.Input.FastFallPressed && fc.TryGetPlatform(out Collider platform))
         {
             fc.DropThrough(platform);
         }
+
+        fc.fighter.currentRollCooldown++;
     }
 
     public void Exit(FighterController fc)
@@ -139,6 +150,7 @@ public class GroundedState : IFighterState
 
     private void HandleMove(FighterController fc)
     {   
+        if (fc.fighter.currentRollCooldown < fc.fighter.rollCooldown) return;
         if (!fc.canMove) return;
         Vector3 inputMovement = new Vector3(fc.HorizontalInput, 0, 0) * fc.fighter.moveSet.runSpeed;
         Vector3 knockback = new Vector3(fc.fighter.knockbackVelocity.x, fc.fighter.knockbackVelocity.y, 0f);

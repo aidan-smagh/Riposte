@@ -311,6 +311,11 @@ Added a MoveType field to the MoveData SO
 		For example, you are only able to charge a move up if its a smash attack
 Smash attack damage scales up to 40% more when fully charged
 	First, find the percentage charged the move is, then use Mathf.Lerp to move from 1 to 1.4 according to the percent charged (cool pattern)
+
+Day 41 (12/5/26):
+Rework the rollState logic
+	Added a cooldown for consecutive rolls in both the groundedstate and blockstate
+	Added roll stats to movesetdata SO
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 
@@ -400,6 +405,7 @@ Replace AssetStore assets with my own art:
 Finish setting up damage increase for charging smash attack in groundedattackstate
 Clamp percent display values to only showing ints
 	Would probably be good to enforce this throughout the backend too
+Calculate knockback according to the final damage number instead of before any modifiers
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Knockback information:

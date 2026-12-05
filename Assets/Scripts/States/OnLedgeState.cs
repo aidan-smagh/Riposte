@@ -8,7 +8,7 @@ public class OnLedgeState : IFighterState
     private readonly Transform getUpPosition;
 
     private int currentLockInputFrames;
-    private int maxLockInputFrames = 600;
+    private int maxLockInputFrames = 60;
 
     bool onRightSide;
 

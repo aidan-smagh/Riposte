@@ -8,6 +8,9 @@ public class Fighter : MonoBehaviour
     public Vector2 knockbackVelocity;
     private float knockbackPowerScaleFactor = 0.15f;
     private float tumbleThreshold = 80f;
+    public float rollThreshold = 0.3f;
+    public int rollCooldown = 60;
+    public int currentRollCooldown = 60;
     public float smashAttackIncrease = 0f;
 
     private float damageReduction = 0.1f;

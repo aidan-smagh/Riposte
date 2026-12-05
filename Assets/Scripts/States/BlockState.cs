@@ -26,6 +26,15 @@ public class BlockState : IFighterState
     {
         phaseFrame++;
 
+        if (Mathf.Abs(fc.Input.Move.x) > fc.fighter.rollThreshold && fc.fighter.currentRollCooldown >= fc.fighter.rollCooldown)
+        {
+            fc.fighter.currentRollCooldown = 0;
+            fc.ChangeState(new RollState(fc.Input.Move.x));
+            return;
+        }
+
+        fc.fighter.currentRollCooldown++;
+
         switch(phase)
         {
             case BlockPhase.Startup:
@@ -48,7 +57,7 @@ public class BlockState : IFighterState
                 if (phaseFrame >= ExitFrames)
                     fc.ChangeState(new GroundedState());
                 break;
-        }        
+        }       
     }
 
     public void Exit(FighterController fc)
