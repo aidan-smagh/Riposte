@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Default_UpTilt
   m_EditorClassIdentifier: Assembly-CSharp::MoveData
   moveName: UpTilt
+  moveType: 1
   damage: 16
   knockbackScaling: 0.85
   baseKnockback: 60

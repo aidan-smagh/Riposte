@@ -8,6 +8,7 @@ public class Fighter : MonoBehaviour
     public Vector2 knockbackVelocity;
     private float knockbackPowerScaleFactor = 0.15f;
     private float tumbleThreshold = 80f;
+    public float smashAttackIncrease = 0f;
 
     private float damageReduction = 0.1f;
 
@@ -107,9 +108,13 @@ public class Fighter : MonoBehaviour
     public void CalculateMoveHit(Fighter other, MoveData move, bool blockStatus)
     {   
         float moveDamage = move.damage;
+
         if (blockStatus == true) {
             moveDamage = moveDamage * damageReduction;
-        } 
+        }
+        moveDamage *= smashAttackIncrease;
+
+        
         
         KnockbackData payload = new KnockbackData 
         { 

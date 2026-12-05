@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f3bf9aaa3ee66d45be578df1e51eec4, type: 3}
   m_Name: Default_Up_Special
   m_EditorClassIdentifier: Assembly-CSharp::MoveData
-  animationState: 
   moveName: UpSpecial
+  moveType: 5
   damage: 10
   knockbackScaling: 0.8
   baseKnockback: 10
@@ -22,8 +22,7 @@ MonoBehaviour:
   activeTime: 0
   endLag: 0
   hitstunInflicted: 0
-  hitboxSize: {x: 0, y: 0, z: 0}
-  hitboxOffset: {x: 0, y: 0, z: 0}
+  hitboxIndices: 
   animationClip: {fileID: 0}
   velocityX: 0
   velocityY: 15

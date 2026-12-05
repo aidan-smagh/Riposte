@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Default_ForwardAir
   m_EditorClassIdentifier: Assembly-CSharp::MoveData
   moveName: ForwardAir
+  moveType: 2
   damage: 10
   knockbackScaling: 0.9
   baseKnockback: 75

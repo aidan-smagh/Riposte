@@ -35,6 +35,10 @@ public class GroundedAttackState : IFighterState
         {
             fc.animator.speed = 0;
             //other logic for scaling damage goes here
+            float percentCharged = (float)currentChargeFrames / (float)maxChargeFrames;
+            fc.fighter.smashAttackIncrease = Mathf.Lerp(1f, 1.4f, percentCharged);
+            Debug.Log(fc.fighter.smashAttackIncrease);
+            
             currentChargeFrames++;
             return;
         }
@@ -70,6 +74,6 @@ public class GroundedAttackState : IFighterState
 
     public void Exit(FighterController fc)
     {
-
+        fc.fighter.smashAttackIncrease = 0f;
     }
 }

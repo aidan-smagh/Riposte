@@ -1634,7 +1634,8 @@ MonoBehaviour:
   gravity: -20
   decayRate: 0.15
   knockbackVelocity: {x: 0, y: 0}
-  currentPercent: 100
+  smashAttackCharge: 0
+  currentPercent: 0
   stocks: 3
   spawnPoint: {fileID: 1192005608}
   moveSet: {fileID: 11400000, guid: ed27db8f543f80e4fabbab0783229f5d, type: 2}
