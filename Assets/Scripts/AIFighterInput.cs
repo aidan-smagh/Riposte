@@ -11,6 +11,7 @@ public class AIFighterInput : IFighterInput
     public bool GrabPressed { get; private set; }
     public bool FastFallPressed { get; private set; }
     public bool SpecialPressed { get; private set; }
+    public bool SmashHeld { get; private set; }
 
     public void PressJump() => JumpPressed = true;
     public void PressJumpDown() => JumpDown = true;

@@ -10,4 +10,5 @@ public interface IFighterInput
     bool GrabPressed { get; }
     bool FastFallPressed { get; }
     bool SpecialPressed { get; }
+    bool SmashHeld { get; }
 }

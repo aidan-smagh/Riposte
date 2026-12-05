@@ -7,6 +7,9 @@ public class GroundedAttackState : IFighterState
     int activeFrames;
     int endLagFrames;
     int currentFrameCount = 0;
+    
+    int maxChargeFrames = 60;
+    int currentChargeFrames = 0;
 
     public GroundedAttackState(MoveData move)
     {
@@ -21,10 +24,6 @@ public class GroundedAttackState : IFighterState
         fc.DebugColor(Color.black);
         fc.canMove = false;
 
-        foreach (int i in move.hitboxIndices)
-        {
-            fc.hitboxes[i].Activate(move);
-        }
         fc.fighter.ClearHitTargets();
         fc.animator.Play(move.moveName, 0, 0f);
         fc.clearVelocity();
@@ -32,7 +31,15 @@ public class GroundedAttackState : IFighterState
 
     public void Tick(FighterController fc)
     {
-        Debug.Log("here");
+        if (fc.Input.SmashHeld && currentChargeFrames < maxChargeFrames)
+        {
+            fc.animator.speed = 0;
+            //other logic for scaling damage goes here
+            currentChargeFrames++;
+            return;
+        }
+
+        fc.animator.speed = 1;
 
         if (currentFrameCount < startupFrames) 
         {

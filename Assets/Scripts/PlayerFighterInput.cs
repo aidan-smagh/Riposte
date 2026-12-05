@@ -17,4 +17,5 @@ public class PlayerFighterInput : IFighterInput
     public bool GrabPressed => controls.Player.Grab.WasPressedThisFrame();
     public bool FastFallPressed => controls.Player.FastFall.IsPressed();
     public bool SpecialPressed => controls.Player.Specials.WasPressedThisFrame();
+    public bool SmashHeld => controls.Player.Attack.IsPressed();
 }
