@@ -6,6 +6,7 @@ public class GroundedAttackState : IFighterState
     int startupFrames;
     int activeFrames;
     int endLagFrames;
+    int currentFrameCount = 0;
 
     public GroundedAttackState(MoveData move)
     {
@@ -32,6 +33,33 @@ public class GroundedAttackState : IFighterState
     public void Tick(FighterController fc)
     {
         Debug.Log("here");
+
+        if (currentFrameCount < startupFrames) 
+        {
+            currentFrameCount++;
+            return;
+        }
+        else if (currentFrameCount == startupFrames)
+        {
+            foreach (int i in move.hitboxIndices)
+            {
+                fc.hitboxes[i].Activate(move);
+            }
+        }
+        else if (currentFrameCount == activeFrames)
+        {
+            foreach (int i in move.hitboxIndices)
+            {
+                fc.hitboxes[i].Deactivate(move);
+            }
+        }
+        else if (currentFrameCount >= endLagFrames)
+        {
+            fc.ChangeState(new GroundedState());
+            return;
+        }
+
+        currentFrameCount++;
     }
 
     public void Exit(FighterController fc)

@@ -303,7 +303,9 @@ Created skeletons for the GroundedAttackState and AerialAttackState FighterContr
 
 Day 40 (12/4/26):
 Fully migrated attack logic from Grounded and Airborne states to the new attack states
+	Passes the input move to the respective attack state through the constructor
 	Need to redo the logic for exiting and entering states to fix new states
+Made the new attack states follow the frame data defined in the MoveData object passed in through the constructor
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 
@@ -390,8 +392,6 @@ The thing that reinforces the feeling of a fighter getting hit is the over the t
 Replace AssetStore assets with my own art:
 	Skybox
 	Ground and stoneruins textures
-Create a GroundedAttack state and an AerialAttackState and jump to those states in StartAttack()
-Make the attacks follow the frame data instead of just enabling the hitboxes on move start
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Knockback information:

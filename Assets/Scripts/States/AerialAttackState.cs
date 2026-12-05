@@ -50,7 +50,6 @@ public class AerialAttackState : IFighterState
         {
             foreach (int i in move.hitboxIndices)
             {
-                Debug.Log("activating hitboxes");
                 fc.hitboxes[i].Activate(move);
             }
         }
