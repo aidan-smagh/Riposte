@@ -392,6 +392,7 @@ The thing that reinforces the feeling of a fighter getting hit is the over the t
 Replace AssetStore assets with my own art:
 	Skybox
 	Ground and stoneruins textures
+Finish setting up damage increase for charging smash attack in groundedattackstate
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Knockback information:

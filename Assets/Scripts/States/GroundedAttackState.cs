@@ -31,15 +31,14 @@ public class GroundedAttackState : IFighterState
 
     public void Tick(FighterController fc)
     {
-        if (fc.Input.SmashHeld && currentChargeFrames < maxChargeFrames)
+        if (fc.Input.SmashHeld && currentChargeFrames < maxChargeFrames && move.moveType == MoveData.MoveType.Smash)
         {
             fc.animator.speed = 0;
             //other logic for scaling damage goes here
             currentChargeFrames++;
             return;
         }
-
-        fc.animator.speed = 1;
+        else fc.animator.speed = 1;
 
         if (currentFrameCount < startupFrames) 
         {
