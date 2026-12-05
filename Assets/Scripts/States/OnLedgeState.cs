@@ -6,16 +6,18 @@ public class OnLedgeState : IFighterState
 {
     private readonly Transform ledgePoint;
     private readonly Transform getUpPosition;
+    private readonly LedgeContact.Side side;
 
     private int currentLockInputFrames;
-    private int maxLockInputFrames = 60;
+    private int maxLockInputFrames = 20;
 
     bool onRightSide;
 
-    public OnLedgeState(Transform ledgePoint, Transform getUpPosition)
+    public OnLedgeState(Transform ledgePoint, Transform getUpPosition, LedgeContact.Side side)
     {
         this.ledgePoint = ledgePoint;
         this.getUpPosition = getUpPosition;
+        this.side = side;
     }
     public void Enter(FighterController fc)
     {
@@ -27,6 +29,15 @@ public class OnLedgeState : IFighterState
         fc.transform.position = pos;
 
         fc.fighter.isInvulnerable = true;
+
+        if (side == LedgeContact.Side.Left)
+        {
+            fc.TurnedAround(true);
+        }
+        else
+        {
+            fc.TurnedAround(false);
+        }
     }
 
     public void Tick(FighterController fc)
