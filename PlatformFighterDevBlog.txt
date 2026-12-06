@@ -321,6 +321,8 @@ Added invulnerability to Rollstate
 	If a fighter is hit while invulnerable, AttackHitbox.cs will detect this and early return to avoid dealing damage or knockback
 	Also added it to OnLedgeState
 	Player flashes between white and gray when invulnerable
+Ledge now flips the fighter the proper direction
+Rolling from ledge rolls the fighter towards the center
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 
@@ -411,6 +413,7 @@ Finish setting up damage increase for charging smash attack in groundedattacksta
 Clamp percent display values to only showing ints
 	Would probably be good to enforce this throughout the backend too
 Calculate knockback according to the final damage number instead of before any modifiers
+May need to clean up the normal get up logic in OnLedgeState
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Knockback information:

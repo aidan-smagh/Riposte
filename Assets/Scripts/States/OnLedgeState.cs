@@ -50,6 +50,7 @@ public class OnLedgeState : IFighterState
         
         if (fc.Input.JumpPressed)
         {
+            //play ledge jump animation
             fc.velocity.y = Mathf.Sqrt(fc.fighter.moveSet.jumpHeight * -2f * fc.fighter.gravity);
             fc.ChangeState(new AirborneState(fc.facingRight));
             return;
@@ -57,15 +58,29 @@ public class OnLedgeState : IFighterState
 
         else if (fc.Input.FastFallPressed)
         {
+            //play ledge drop animation
             fc.ChangeState(new AirborneState(fc.facingRight));
             return;
         }
 
         else if (fc.Input.BlockHeld)
         {
-            //roll logic here (use lerp)
-            fc.ChangeState(new GroundedState());
-            return;
+            //play ledge roll animation;
+            Vector3 pos = getUpPosition.position;
+            pos.z = 0f;
+            fc.transform.position = pos;
+
+            //roll towards the center of the stage
+            if (side == LedgeContact.Side.Left)
+            {
+                fc.ChangeState(new RollState(1f));
+                return;
+            }
+            else
+            {
+                fc.ChangeState(new RollState(-1f));
+                return;
+            }
         }
         //get up
         bool getUpPressed = onRightSide
@@ -74,6 +89,7 @@ public class OnLedgeState : IFighterState
 
         if (getUpPressed)
         {
+            //play get up animation
             fc.velocity = Vector3.zero;
             fc.Controller.enabled = false;
             Vector3 pos = getUpPosition.position;
