@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class LedgeContact : MonoBehaviour
 {
-    [SerializeField] GameObject fighterOnLedge;
+    public GameObject fighterOnLedge;
     [SerializeField] Transform leftLedgeHang;
     [SerializeField] Transform rightLedgeHang;
     [SerializeField] Transform leftGetUpPosition;
@@ -19,6 +19,8 @@ public class LedgeContact : MonoBehaviour
         if (!fighterOnLedge)
         {
             FighterController fc = other.GetComponent<FighterController>();
+            if (fc == null) return;
+
             fighterOnLedge = other.gameObject;
 
             if (side == Side.Left)
@@ -34,7 +36,7 @@ public class LedgeContact : MonoBehaviour
                 fc.facingRight = false;
             }
 
-            fc.ChangeState(new OnLedgeState(ledgeHangPosition, getUpPosition, side));
+            fc.ChangeState(new OnLedgeState(ledgeHangPosition, getUpPosition, side, this));
         }
         else
         {

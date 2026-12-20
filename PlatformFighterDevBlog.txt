@@ -323,6 +323,13 @@ Added invulnerability to Rollstate
 	Player flashes between white and gray when invulnerable
 Ledge now flips the fighter the proper direction
 Rolling from ledge rolls the fighter towards the center
+
+Day 42 (12/8/26):
+Teaching my son
+
+Day 43 (12/20/26):
+***Straight A's this semester***
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 

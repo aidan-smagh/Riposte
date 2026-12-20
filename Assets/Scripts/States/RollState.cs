@@ -3,13 +3,16 @@ using UnityEngine.InputSystem;
 
 public class RollState : IFighterState
 {
-    private float rollSpeed;
+    private float rollDuration;
 
     private Vector3 startPos;
     private Vector3 endPos;
 
     private float elapsed;
     private float direction;
+
+    private int currentLockInputFrames;
+    private const int inputLockFrames = 20;
 
     public RollState(float direction)
     {
@@ -26,7 +29,7 @@ public class RollState : IFighterState
         direction = direction > 0 ? 1f : -1f;
         endPos = startPos + Vector3.right * (direction * fc.fighter.moveSet.rollDistance);
 
-        rollSpeed = fc.fighter.moveSet.rollSpeed;
+        rollDuration = fc.fighter.moveSet.rollDuration;
 
         fc.fighter.isInvulnerable = true;
     }
@@ -34,7 +37,7 @@ public class RollState : IFighterState
     public void Tick(FighterController fc)
     {
         elapsed += Time.deltaTime;
-        float t = Mathf.Clamp01(elapsed / rollSpeed);
+        float t = Mathf.Clamp01(elapsed / rollDuration);
 
         Vector3 newPos = Vector3.Lerp(startPos, endPos, t);
         fc.Controller.enabled = false;

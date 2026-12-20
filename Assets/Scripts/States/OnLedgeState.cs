@@ -1,6 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
-using System.Collections;
 
 public class OnLedgeState : IFighterState
 {
@@ -8,41 +6,39 @@ public class OnLedgeState : IFighterState
     private readonly Transform getUpPosition;
     private readonly LedgeContact.Side side;
 
+    private LedgeContact lc;
+
     private int currentLockInputFrames;
-    private int maxLockInputFrames = 20;
+    private const int inputLockFrames = 20;
 
-    bool onRightSide;
-
-    public OnLedgeState(Transform ledgePoint, Transform getUpPosition, LedgeContact.Side side)
+    public OnLedgeState(Transform ledgePoint, Transform getUpPosition, LedgeContact.Side side, LedgeContact lc)
     {
         this.ledgePoint = ledgePoint;
         this.getUpPosition = getUpPosition;
         this.side = side;
+        this.lc = lc;
     }
     public void Enter(FighterController fc)
     {
         currentLockInputFrames = 0;
         fc.velocity = Vector3.zero;
         fc.DebugColor(Color.orange);
+        fc.Controller.enabled = false;
         Vector3 pos = ledgePoint.position;
         pos.z = 0f;
         fc.transform.position = pos;
+        fc.Controller.enabled = true;
 
         fc.fighter.isInvulnerable = true;
 
-        if (side == LedgeContact.Side.Left)
-        {
-            fc.TurnedAround(true);
-        }
-        else
-        {
-            fc.TurnedAround(false);
-        }
+        fc.facingRight = side == LedgeContact.Side.Left;
+
+        fc.canTurn = false;
     }
 
     public void Tick(FighterController fc)
     {
-        if (currentLockInputFrames <= maxLockInputFrames)
+        if (currentLockInputFrames < inputLockFrames)
         {
             currentLockInputFrames++;
             return;
@@ -66,9 +62,12 @@ public class OnLedgeState : IFighterState
         else if (fc.Input.BlockHeld)
         {
             //play ledge roll animation;
+            fc.fighter.currentRollCooldown = 0;
+            fc.Controller.enabled = false;
             Vector3 pos = getUpPosition.position;
             pos.z = 0f;
             fc.transform.position = pos;
+            fc.Controller.enabled = true;
 
             //roll towards the center of the stage
             if (side == LedgeContact.Side.Left)
@@ -83,9 +82,9 @@ public class OnLedgeState : IFighterState
             }
         }
         //get up
-        bool getUpPressed = onRightSide
-            ? fc.Controls.Player.Move.ReadValue<Vector2>().x < 0
-            : fc.Controls.Player.Move.ReadValue<Vector2>().x > 0;
+        bool getUpPressed = side == LedgeContact.Side.Right
+            ? fc.Input.Move.x < -fc.fighter.getUpThreshold
+            : fc.Input.Move.x > fc.fighter.getUpThreshold;
 
         if (getUpPressed)
         {
@@ -104,5 +103,7 @@ public class OnLedgeState : IFighterState
     public void Exit(FighterController fc)
     {
         fc.fighter.isInvulnerable = false;
+        lc.fighterOnLedge = null;
+        fc.canTurn = true;
     }
 }

@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     private bool isTimerRunning = false;
     private FighterControls controls;
     private bool isPaused = false;
+    private bool gameOver = false;
 
     private const int targetFPS = 60;
 
@@ -68,12 +69,15 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (gameOver == true) return;
+
         foreach (var fighter in fighters)
         {
+            if (fighter == null) continue;
             Fighter f = fighter.GetComponent<Fighter>();
             if (f.stocks == 0)
             {
-                Time.timeScale = 0;
+                gameOver = true;
             }
         }
 
@@ -81,20 +85,7 @@ public class GameManager : MonoBehaviour
         foreach (var entry in fighterPercents)
         {
             if (entry.Key == null) continue;
-            entry.Value.text = entry.Key.currentPercent + "% - " + entry.Key.stocks;
-        }
-        if (!isTimerRunning) return;
-
-        if (timeRemaining > 0)
-        {
-            timeRemaining -= Time.deltaTime;
-            //DisplayTime(timeRemaining);
-        }
-        else
-        {
-            timeRemaining = 0;
-            isTimerRunning = false;
-            //DisplayTime(timeRemaining);
+            entry.Value.text = (int)entry.Key.currentPercent + "% - " + entry.Key.stocks;
         }
 
         if (!isPaused)
@@ -111,6 +102,20 @@ public class GameManager : MonoBehaviour
                 Time.timeScale = 1;
                 isPaused = false;
             }
+        }
+
+        if (!isTimerRunning) return;
+
+        if (timeRemaining > 0)
+        {
+            timeRemaining -= Time.deltaTime;
+            //DisplayTime(timeRemaining);
+        }
+        else
+        {
+            timeRemaining = 0;
+            isTimerRunning = false;
+            //DisplayTime(timeRemaining);
         }
     }
 

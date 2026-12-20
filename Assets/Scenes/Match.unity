@@ -2988,25 +2988,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1521786034958068448, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.3989
-      objectReference: {fileID: 0}
     - target: {fileID: 3172350043989591590, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
       propertyPath: m_Name
       value: Stage
-      objectReference: {fileID: 0}
-    - target: {fileID: 3409056093929343697, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3864883996685972448, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: -5495902117074765545, guid: aef53002398151e4991147eb800a307b, type: 3}
-    - target: {fileID: 5089662011542612646, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5999989626543497037, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
       propertyPath: m_LocalPosition.x
