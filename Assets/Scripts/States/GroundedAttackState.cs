@@ -75,5 +75,6 @@ public class GroundedAttackState : IFighterState
     public void Exit(FighterController fc)
     {
         fc.fighter.smashAttackIncrease = 0f;
+        fc.animator.speed = 1;
     }
 }

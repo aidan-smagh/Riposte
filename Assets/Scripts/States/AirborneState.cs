@@ -37,6 +37,7 @@ public class AirborneState : IFighterState
         {
             MoveData move = fc.fighter.moveSet.aerials[(int)AttackLookup(fc.Input.Move, fc)];
             fc.ChangeState(new AerialAttackState(move));
+            return;
         }
 
         if (fc.Input.JumpDown && fc.currentJumps > 0)

@@ -12,7 +12,7 @@ public class Fighter : MonoBehaviour
     public float getUpThreshold = 0.3f;
     public int rollCooldown = 60;
     public int currentRollCooldown = 60;
-    public float smashAttackIncrease = 0f;
+    public float smashAttackIncrease = 1f;
 
     private float damageReduction = 0.1f;
 
