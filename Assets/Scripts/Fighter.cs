@@ -10,8 +10,9 @@ public class Fighter : MonoBehaviour
     private float tumbleThreshold = 80f;
     public float rollThreshold = 0.3f;
     public float getUpThreshold = 0.3f;
-    public int rollCooldown = 60;
-    public int currentRollCooldown = 60;
+    public int rollCooldown = 30;
+    public int currentRollCooldown = 30;
+    public int currentRollEndlag = 12;
     public float smashAttackIncrease = 1f;
 
     private float damageReduction = 0.1f;

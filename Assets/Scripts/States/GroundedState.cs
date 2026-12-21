@@ -21,6 +21,8 @@ public class GroundedState : IFighterState
     private const int blockCooldown = 30;
     private int currentBlockCooldown = 0;
 
+    private const int rollEndlag = 12;
+
     LocomotionState targetLocomotion;
 
     public void Enter(FighterController fc)
@@ -146,6 +148,7 @@ public class GroundedState : IFighterState
 
         fc.fighter.currentRollCooldown++;
         currentBlockCooldown++;
+        fc.fighter.currentRollEndlag++;
     }
 
     public void Exit(FighterController fc)
@@ -155,7 +158,7 @@ public class GroundedState : IFighterState
 
     private void HandleMove(FighterController fc)
     {   
-        if (fc.fighter.currentRollCooldown < fc.fighter.rollCooldown) return;
+        if (fc.fighter.currentRollEndlag < rollEndlag) return;
         if (!fc.canMove) return;
         Vector3 inputMovement = new Vector3(fc.HorizontalInput, 0, 0) * fc.fighter.moveSet.runSpeed;
         Vector3 knockback = new Vector3(fc.fighter.knockbackVelocity.x, fc.fighter.knockbackVelocity.y, 0f);

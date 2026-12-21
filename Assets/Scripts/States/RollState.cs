@@ -30,12 +30,12 @@ public class RollState : IFighterState
         endPos = startPos + Vector3.right * (direction * fc.fighter.moveSet.rollDistance);
 
         fc.fighter.isInvulnerable = true;
+        fc.fighter.currentRollEndlag = 0;
     }
 
     public void Tick(FighterController fc)
     {
         float elapsed = currentRollTime / fc.fighter.moveSet.rollTime;
-        Debug.Log(elapsed);
         Vector3 newPos = Vector3.Lerp(startPos, endPos, elapsed);
         fc.Controller.enabled = false;
         fc.transform.position = newPos;
