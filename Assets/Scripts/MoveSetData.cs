@@ -48,7 +48,7 @@ public class MovesetData : ScriptableObject
     public float jumpHeight;
     public float fallSpeed;
     public float rollDistance;
-    public float rollDuration;
+    public float rollTime;
 
     [Header("Inherent Animations")]
     public AnimationClip idleAnimation;

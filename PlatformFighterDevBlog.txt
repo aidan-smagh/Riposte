@@ -331,6 +331,11 @@ Day 43 (12/20/26):
 ***Straight A's this semester***
 Going around fixing some random bugs since I dont have a lot of time
 
+Day 44 (12/21/26):
+Added a cooldown for repeated blocking so you cant spam it
+Added limited invulnerability to OnLedgeState
+
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 
@@ -379,22 +384,6 @@ Hit Effects
 Death Effects
 Character Intros like Guilty Gear Strive has
 	Use unity timeline to move the camera and have the character walk in
-Invulnerability on ledges for a period of time
-Implement rolling (brief invulnerability)
-	Make it so the invulnerability can be reused for all the other times its needed
-	Work on this once there are real playermodels with actual hurtboxes	
-		Just turn off the hurtboxes for the fighter while in the roll state
-	Fix bug where user can roll forever if input stick is held in a direction
-Use scriptable objects for making different fighters with unique stats
-	Read from the scriptable object in the fighter script to get those unique stats
-Each of the fighter states will have its own associated movesets
-	Grounded - dash attack, smash attacks, tilts
-	Airborne - aerials
-	Ledge - get up attack
-	Supine - get up Attack 
-DummyController y velocity hovers around 2 for some reason
-Roll from ledge
-Movement is updated twice in GroundedState.cs
 Adjust ledge mechanics
 	Cant grab the ledge when jumping up
 	Cant grab the ledge in tumble
@@ -402,11 +391,9 @@ Pausing UI
 Parrying instead of shielding
 	Successful parry you take no damage and enemy has extra endlag
 	Non successful parry you take partial damage
-		Parry cooldown to not allow spam Parrying
 		Guard can break if you just hold the block
 			Similar to sekiro
 Impact frames on final stock when a move will kill
-Redo roll logic in the Rollstate
 Update grabbed/grabbing controls to reflect new abstraction
 Character Selection Menu
 The thing that reinforces the feeling of a fighter getting hit is the over the top vfx like in Ultimate, compared to Brawlhalla and Nick All Stars
@@ -417,11 +404,9 @@ The thing that reinforces the feeling of a fighter getting hit is the over the t
 Replace AssetStore assets with my own art:
 	Skybox
 	Ground and stoneruins textures
-Finish setting up damage increase for charging smash attack in groundedattackstate
-Clamp percent display values to only showing ints
-	Would probably be good to enforce this throughout the backend too
 Calculate knockback according to the final damage number instead of before any modifiers
 May need to clean up the normal get up logic in OnLedgeState
+Make the roll cooldown logic live in rollstate (it should own its own logic)
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Knockback information:

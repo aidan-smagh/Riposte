@@ -18,6 +18,9 @@ public class GroundedState : IFighterState
     private int jumpQueueFrames;
     private const int shortHopWindow = 8;
 
+    private const int blockCooldown = 30;
+    private int currentBlockCooldown = 0;
+
     LocomotionState targetLocomotion;
 
     public void Enter(FighterController fc)
@@ -117,8 +120,9 @@ public class GroundedState : IFighterState
             return;
         }
 
-        if (fc.Input.BlockHeld && Mathf.Abs(fc.Input.Move.x) < fc.fighter.rollThreshold)
+        if (fc.Input.BlockHeld && Mathf.Abs(fc.Input.Move.x) < fc.fighter.rollThreshold && currentBlockCooldown > blockCooldown)
         {
+            currentBlockCooldown = 0;
             fc.ChangeState(new BlockState());
             return;
         }
@@ -141,6 +145,7 @@ public class GroundedState : IFighterState
         }
 
         fc.fighter.currentRollCooldown++;
+        currentBlockCooldown++;
     }
 
     public void Exit(FighterController fc)

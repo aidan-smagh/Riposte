@@ -11,6 +11,9 @@ public class OnLedgeState : IFighterState
     private int currentLockInputFrames;
     private const int inputLockFrames = 20;
 
+    private int invulnerabilityTimer = 60;
+    private int currentInvulnerabilityTime = 0;
+
     public OnLedgeState(Transform ledgePoint, Transform getUpPosition, LedgeContact.Side side, LedgeContact lc)
     {
         this.ledgePoint = ledgePoint;
@@ -29,15 +32,16 @@ public class OnLedgeState : IFighterState
         fc.transform.position = pos;
         fc.Controller.enabled = true;
 
-        fc.fighter.isInvulnerable = true;
-
         fc.facingRight = side == LedgeContact.Side.Left;
 
         fc.canTurn = false;
+        fc.fighter.isInvulnerable = true;
     }
 
     public void Tick(FighterController fc)
     {
+        if (currentInvulnerabilityTime > invulnerabilityTimer) fc.fighter.isInvulnerable = false;
+        
         if (currentLockInputFrames < inputLockFrames)
         {
             currentLockInputFrames++;
@@ -98,6 +102,7 @@ public class OnLedgeState : IFighterState
             fc.ChangeState(new GroundedState());
             return;
         }
+        currentInvulnerabilityTime++;
     }
 
     public void Exit(FighterController fc)
