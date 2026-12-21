@@ -239,6 +239,7 @@ public class FighterController : MonoBehaviour
         oc["Walk"]  = fighter.moveSet.walkAnimation;
         oc["Run"]   = fighter.moveSet.runAnimation;
         oc["Jump"] = fighter.moveSet.jumpAnimation;
+        oc["LedgeHang"] = fighter.moveSet.ledgeHangAnimation;
 
         oc["ForwardSmash"] = fighter.moveSet.forwardSmash.animationClip;
         oc["DownSmash"] = fighter.moveSet.downSmash.animationClip;

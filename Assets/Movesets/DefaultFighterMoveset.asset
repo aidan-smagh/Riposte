@@ -64,6 +64,7 @@ MonoBehaviour:
   runAnimation: {fileID: 7878233008565332337, guid: e256a88f731560b4ebfab4cf29d399f9, type: 3}
   jumpAnimation: {fileID: -7843072957423894538, guid: e256a88f731560b4ebfab4cf29d399f9, type: 3}
   turnAroundAnimation: {fileID: 0}
+  ledgeHangAnimation: {fileID: -623603649343465320, guid: 623628e4fbd9442778b6593d2fb340bc, type: 3}
   blockStartAnimation: {fileID: 4248243029547119538, guid: e256a88f731560b4ebfab4cf29d399f9, type: 3}
   blockHoldAnimation: {fileID: -4476228490730106637, guid: e256a88f731560b4ebfab4cf29d399f9, type: 3}
   blockExitAnimation: {fileID: 7232115992008613039, guid: e256a88f731560b4ebfab4cf29d399f9, type: 3}

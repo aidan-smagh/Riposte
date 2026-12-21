@@ -56,6 +56,7 @@ public class MovesetData : ScriptableObject
     public AnimationClip runAnimation;
     public AnimationClip jumpAnimation;
     public AnimationClip turnAroundAnimation;
+    public AnimationClip ledgeHangAnimation;
 
     [Header("Block Animations")]
     public AnimationClip blockStartAnimation;

@@ -36,12 +36,14 @@ public class OnLedgeState : IFighterState
 
         fc.canTurn = false;
         fc.fighter.isInvulnerable = true;
+
+        fc.animator.Play("LedgeHang", 0, 0f);
     }
 
     public void Tick(FighterController fc)
     {
         if (currentInvulnerabilityTime > invulnerabilityTimer) fc.fighter.isInvulnerable = false;
-        
+
         if (currentLockInputFrames < inputLockFrames)
         {
             currentLockInputFrames++;
