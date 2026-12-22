@@ -50,6 +50,9 @@ public class MovesetData : ScriptableObject
     public float rollDistance;
     public float rollTime;
 
+    [Header("Ledge")]
+    public Vector2 ledgeHangOffset;
+
     [Header("Inherent Animations")]
     public AnimationClip idleAnimation;
     public AnimationClip walkAnimation;

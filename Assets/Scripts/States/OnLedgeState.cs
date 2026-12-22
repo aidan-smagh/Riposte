@@ -27,12 +27,18 @@ public class OnLedgeState : IFighterState
         fc.velocity = Vector3.zero;
         fc.DebugColor(Color.orange);
         fc.Controller.enabled = false;
+        bool faceRight = side == LedgeContact.Side.Left;
+        Vector2 offset = fc.fighter.moveSet.ledgeHangOffset;
+
         Vector3 pos = ledgePoint.position;
+        pos.x += faceRight ? offset.x : -offset.x;
+        pos.y += offset.y;
         pos.z = 0f;
         fc.transform.position = pos;
         fc.Controller.enabled = true;
 
-        fc.facingRight = side == LedgeContact.Side.Left;
+        fc.facingRight = faceRight;
+        fc.TurnedAround(faceRight);
 
         fc.canTurn = false;
         fc.fighter.isInvulnerable = true;

@@ -336,6 +336,7 @@ Added a cooldown for repeated blocking so you cant spam it
 Added limited invulnerability to OnLedgeState
 Updated RollState to no longer use time.deltaTime
 Decoupled cooldowns from rolling vs acting after roll
+Added a ledge hang animation and added an offset so the fighter looks like theyre holding the ledge
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
