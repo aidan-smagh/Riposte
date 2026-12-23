@@ -338,6 +338,9 @@ Updated RollState to no longer use time.deltaTime
 Decoupled cooldowns from rolling vs acting after roll
 Added a ledge hang animation and added an offset so the fighter looks like theyre holding the ledge
 
+Day 45 (12/22/26):
+Forward air fix (it was a frame data issue)
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 
@@ -378,6 +381,7 @@ Animations
 	Walk
 	Run
 	Block
+	Crouch
 Multiplayer
 	MS Rollback project
 AI opponents

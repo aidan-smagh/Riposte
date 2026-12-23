@@ -24,7 +24,7 @@ public class AerialAttackState : IFighterState
 
         fc.fighter.ClearHitTargets();
         fc.animator.Play(move.moveName, 0, 0f);
-        fc.clearVelocity();
+        //fc.clearVelocity();
     }
 
     public void Tick(FighterController fc)

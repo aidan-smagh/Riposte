@@ -18,8 +18,8 @@ MonoBehaviour:
   knockbackScaling: 0.9
   baseKnockback: 75
   launchAngle: 75
-  startupTime: 11
-  activeTime: 15
+  startupTime: 12
+  activeTime: 23
   endLag: 36
   hitstunInflicted: 0
   hitboxIndices: 000000000100000002000000i

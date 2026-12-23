@@ -1888,7 +1888,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FighterController
   velocity: {x: 0, y: 0, z: 0}
   currentJumps: 0
-  groundCheckDistance: 0.4
+  groundCheckDistance: 0.1
   facingRight: 1
   isBlockActive: 0
   isPlayerControlled: 1
@@ -1913,6 +1913,7 @@ MonoBehaviour:
   fighter: {fileID: 6092560645124854870}
   ignoredPlatform: {fileID: 0}
   canTurn: 0
+  canMove: 0
 --- !u!114 &6092560645124854870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1928,6 +1929,13 @@ MonoBehaviour:
   gravity: -20
   decayRate: 0.15
   knockbackVelocity: {x: 0, y: 0}
+  rollThreshold: 0.3
+  getUpThreshold: 0.3
+  rollCooldown: 30
+  currentRollCooldown: 30
+  currentRollEndlag: 12
+  smashAttackIncrease: 1
+  isInvulnerable: 0
   currentPercent: 0
   stocks: 3
   spawnPoint: {fileID: 0}

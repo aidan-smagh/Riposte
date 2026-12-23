@@ -119,10 +119,9 @@ public class Fighter : MonoBehaviour
         if (blockStatus == true) {
             moveDamage = moveDamage * damageReduction;
         }
-        moveDamage *= smashAttackIncrease;
 
-        
-        
+        if (move.moveType == MoveData.MoveType.Smash) moveDamage *= smashAttackIncrease;
+
         KnockbackData payload = new KnockbackData 
         { 
             d = moveDamage,
