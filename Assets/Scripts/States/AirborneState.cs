@@ -57,7 +57,7 @@ public class AirborneState : IFighterState
             fc.velocity.y += fc.fighter.gravity * fc.fighter.moveSet.fallSpeed * Time.deltaTime;
         }
 
-        if (fc.IsGrounded && fc.velocity.y <= 0f)
+        if (fc.IsGrounded && fc.velocity.y + fc.fighter.knockbackVelocity.y <= 0f)
         {
             fc.ChangeState(new GroundedState());
             return;

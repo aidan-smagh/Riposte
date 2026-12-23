@@ -27,6 +27,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 42cad9445f3a00649bd30b8102fe525b, type: 2}
   - {fileID: 11400000, guid: 75724ab0a05bbd449ac929851c295add, type: 2}
   - {fileID: 11400000, guid: 9d97ff31efd3f6d459edb627c7e36ce2, type: 2}
+  throws:
+  - {fileID: 11400000, guid: c4ff578c38cd24d33a9942e0f9501741, type: 2}
+  - {fileID: 11400000, guid: 81497feddc65b4811be3980e755cfdce, type: 2}
+  - {fileID: 11400000, guid: 1559f7f3ecb654c26974a3d23d28ac19, type: 2}
+  - {fileID: 11400000, guid: 8497b3bce89fe456485afbea0c852610, type: 2}
   jab: {fileID: 0}
   forwardSmash: {fileID: 11400000, guid: 1745ccad8e342dd48bebbc41cbf13969, type: 2}
   downSmash: {fileID: 11400000, guid: f587ff5e60ab1994b9d9e4bbc8da8283, type: 2}
@@ -47,7 +52,7 @@ MonoBehaviour:
   downThrow: {fileID: 0}
   forwardThrow: {fileID: 0}
   backThrow: {fileID: 0}
-  pummel: {fileID: 0}
+  pummel: {fileID: 11400000, guid: 9b904ddf643484486bbc1096f40f8bc5, type: 2}
   dashAttack: {fileID: 0}
   weight: 100
   runSpeed: 12

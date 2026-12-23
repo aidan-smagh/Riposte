@@ -2,21 +2,20 @@ using UnityEngine;
 
 public class GrabHitbox : MonoBehaviour
 {
-    FighterController dummy;
-    FighterController fighter;
-
-    GameObject grabber;
+    FighterController fc;
+    FighterController grabbedFighter;
 
     void OnTriggerEnter(Collider other)
     {
         if (other.transform.root == transform.root) return;
 
-        fighter = gameObject.GetComponentInParent<FighterController>();
+        fc = this.GetComponentInParent<FighterController>();
+        grabbedFighter = other.GetComponentInParent<FighterController>();
 
-        Vector3 grabberPos = gameObject.transform.parent.position;
-        dummy = other.GetComponentInParent<FighterController>();
+        fc.grabbedFighter = grabbedFighter;
 
-        dummy.ChangeState(new GrabbedState(grabberPos));
-        fighter.ChangeState(new GrabbingState());
+        fc.ChangeState(new GrabbingState());
+        grabbedFighter.ChangeState(new GrabbedState(grabbedFighter.transform.position));
+        return;
     }
 }

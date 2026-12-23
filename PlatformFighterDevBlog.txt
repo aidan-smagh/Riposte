@@ -341,6 +341,10 @@ Added a ledge hang animation and added an offset so the fighter looks like theyr
 Day 45 (12/22/26):
 Forward air fix (it was a frame data issue)
 
+Day 46 (12/23/26):
+Fixed the grab logic and implemented the pummel
+Added throws complete with damage and knockback calculation
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 
@@ -411,7 +415,6 @@ Replace AssetStore assets with my own art:
 	Skybox
 	Ground and stoneruins textures
 Calculate knockback according to the final damage number instead of before any modifiers
-May need to clean up the normal get up logic in OnLedgeState
 Make the roll cooldown logic live in rollstate (it should own its own logic)
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 

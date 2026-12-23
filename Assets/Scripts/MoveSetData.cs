@@ -6,6 +6,7 @@ public class MovesetData : ScriptableObject
 {
     public MoveData[] aerials = new MoveData[5];
     public MoveData[] groundAttacks = new MoveData[8];
+    public MoveData[] throws = new MoveData[4];
 
     [Header("Moves")]
     public MoveData jab;

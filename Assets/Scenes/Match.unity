@@ -1635,8 +1635,10 @@ MonoBehaviour:
   decayRate: 0.15
   knockbackVelocity: {x: 0, y: 0}
   rollThreshold: 0.3
+  getUpThreshold: 0.3
   rollCooldown: 60
   currentRollCooldown: 60
+  currentRollEndlag: 12
   smashAttackIncrease: 0
   isInvulnerable: 0
   currentPercent: 0
@@ -1657,7 +1659,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FighterController
   velocity: {x: 0, y: 0, z: 0}
   currentJumps: 0
-  groundCheckDistance: 0.2
+  groundCheckDistance: 0.01
   facingRight: 0
   isBlockActive: 0
   isPlayerControlled: 0
@@ -2988,6 +2990,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2560875596264287113, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3172350043989591590, guid: 4e23f237aa3eb4143be8f40c9de6a723, type: 3}
       propertyPath: m_Name
       value: Stage

@@ -4,28 +4,33 @@ using System.Collections;
 
 public class GrabbingState : IFighterState
 {
-    Fighter dummy;
+    FighterController grabbedFighter;
 
+    Vector2 throwThreshold = new Vector2(0.6f, 0.6f);
+    private enum Throws { UpThrow, DownThrow, ForwardThrow, BackThrow }
     public void Enter(FighterController fc)
     {
         fc.DebugColor(Color.purple);
-        dummy = fc.grabbedFighter;
+        grabbedFighter = fc.grabbedFighter;
+        fc.canTurn = false;
     }
 
     public void Tick(FighterController fc)
     {
-        if (fc.Controls.Player.Attack.WasPressedThisFrame())
+        if (fc.Input.AttackPressed)
         {
             //pummel
-            return;
+            fc.fighter.CalculateMoveHit(grabbedFighter.fighter, fc.fighter.moveSet.pummel, false);
         }
 
-        //will need to swap this out with a single function that will read Move input, apply its magnitude to a given threshold, and trigger a throw depending on which direction the Move stick is going
-        if (Keyboard.current.wKey.wasPressedThisFrame)
+        if (Mathf.Abs(fc.Input.Move.x) > throwThreshold.x || Mathf.Abs(fc.Input.Move.y) > throwThreshold.y)
         {
-            //up throw
-            dummy.CalculateMoveHit(dummy, fc.fighter.moveSet.upThrow, false);
+            MoveData move = fc.fighter.moveSet.throws[(int)AttackLookup(fc.Input.Move, fc)];
+            fc.fighter.CalculateMoveHit(grabbedFighter.fighter, move, false);
             fc.ChangeState(new GroundedState());
+
+            //CHANGE THIS TO THE APPRORIATE STATE ONCE ITS ALL FIGURED OUT
+            grabbedFighter.ChangeState(new AirborneState(grabbedFighter.facingRight));
             return;
         }
     }
@@ -33,5 +38,18 @@ public class GrabbingState : IFighterState
     public void Exit(FighterController fc)
     {
         
+    }
+
+    private Throws AttackLookup(Vector2 attackInput, FighterController fc)
+    {
+        float relX = attackInput.x * (fc.facingRight ? 1f : -1f);
+
+        const float threshold = 0.6f;
+
+        if (Mathf.Abs(attackInput.y) > Mathf.Abs(attackInput.x))
+        {
+            return attackInput.y > threshold ? Throws.UpThrow : Throws.DownThrow;
+        }
+        return relX > threshold ? Throws.ForwardThrow : Throws.BackThrow;
     }
 }

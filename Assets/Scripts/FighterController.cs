@@ -16,7 +16,7 @@ public class FighterController : MonoBehaviour
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private LayerMask platformMask;
     [SerializeField] private SkinnedMeshRenderer meshRenderer;
-    [SerializeField] public Fighter grabbedFighter;
+    [SerializeField] public FighterController grabbedFighter;
     [SerializeField] public Animator animator;
     [SerializeField] public RuntimeAnimatorController baseController;
     

@@ -85,6 +85,7 @@ public class Fighter : MonoBehaviour
 
     void ApplyKnockback(Fighter other, Vector2 velocity, bool enterTumble)
     {
+        Debug.Log("Applying knockback");
         //clear current velocities so a new hit is fresh
         other.fc.velocity = Vector2.zero;
         other.knockbackVelocity = Vector2.zero;
@@ -131,6 +132,7 @@ public class Fighter : MonoBehaviour
         };
 
         double knockbackPower = CalculateKnockback(other, payload, blockStatus);
+        Debug.Log(knockbackPower);
         
         bool enterTumble = false;
         if (knockbackPower > tumbleThreshold)
