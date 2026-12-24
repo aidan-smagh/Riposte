@@ -147,7 +147,7 @@ public class FighterController : MonoBehaviour
     {
         Bounds b = controller.bounds;
 
-        if (velocity.y > 0f)
+        if ((velocity.y + fighter.knockbackVelocity.y) > 0f)
         {
             float lookahead = velocity.y * Time.deltaTime + 0.1f;
             float bottom = b.center.y;
