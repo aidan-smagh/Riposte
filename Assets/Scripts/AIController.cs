@@ -3,18 +3,18 @@ using UnityEngine;
 public class AIController : MonoBehaviour
 {
     public AIFighterInput aiInput;
-    public FighterController fighter;
+    public FighterController fc;
 
     float attackTimer = 0;
 
     void Awake()
     {
-        fighter = GetComponent<FighterController>();
+        fc = GetComponent<FighterController>();
     }
 
     void Start()
     {
-        aiInput = fighter.Input as AIFighterInput;
+        aiInput = fc.Input as AIFighterInput;
 
         if (aiInput != null)
             aiInput.Move = new Vector2(-0.3f, 0f);
@@ -25,6 +25,11 @@ public class AIController : MonoBehaviour
         aiInput.ClearPressed();
 
         attackTimer += Time.deltaTime;
+
+        if (fc.isGrabbed)
+        {
+            aiInput.PressAttack();
+        }
 
         if (attackTimer >= 2f)
         {

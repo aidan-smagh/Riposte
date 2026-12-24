@@ -33,6 +33,9 @@ public class GroundedState : IFighterState
         fc.fighter.knockbackVelocity = Vector2.zero;
         fc.canTurn = true;
         fc.canMove = true;
+
+        fc.velocity.y = -5f;
+        fc.velocity.x = 0f;
     }
 
     public void Tick(FighterController fc)

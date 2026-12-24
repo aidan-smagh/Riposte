@@ -18,6 +18,8 @@ public class GrabbedState : IFighterState
     {
         fc.DebugColor(Color.pink);
 
+        fc.isGrabbed = true;
+
         Vector3 grabbingPos = grabbingFighter.transform.position;
         Vector3 grabbedPos = grabbingPos;
         grabOffset = grabbingFighter.facingRight ? 1f : -1f;
@@ -50,6 +52,6 @@ public class GrabbedState : IFighterState
 
     public void Exit(FighterController fc)
     {
-        
+        fc.isGrabbed = false;
     }
 }

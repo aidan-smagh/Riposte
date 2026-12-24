@@ -11,6 +11,7 @@ public class FighterController : MonoBehaviour
     public bool facingRight;
     public bool isBlockActive;
     public bool isPlayerControlled;
+    public bool isGrabbed;
 
     [SerializeField] CharacterController controller;
     [SerializeField] private LayerMask groundMask;

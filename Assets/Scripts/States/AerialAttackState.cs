@@ -77,8 +77,6 @@ public class AerialAttackState : IFighterState
 
     public void Exit(FighterController fc)
     {
-        fc.velocity.x = 0f;
-        fc.velocity.y = -5f;
         fc.currentJumps = fc.fighter.moveSet.numJumps;
         fc.canTurn = true;
         foreach (int i in move.hitboxIndices)

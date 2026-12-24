@@ -349,7 +349,7 @@ Updated the way the grabbed fighter faces when grabbed and thrown
 
 Day 47 (12/24/26):
 Fix mash input on grabbedstate
-
+Make new isGrabbed flag on fighter controller for testing in aicontroller but might be helpful for other stuff
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 
@@ -369,6 +369,8 @@ Animations
 	DownTilt
 	UpTilt
 	Grab
+	InGrab
+	GrabRelease
 	Pummel
 	UpThrow
 	ForwardThrow
@@ -409,7 +411,6 @@ Parrying instead of shielding
 		Guard can break if you just hold the block
 			Similar to sekiro
 Impact frames on final stock when a move will kill
-Update grabbed/grabbing controls to reflect new abstraction
 Character Selection Menu
 The thing that reinforces the feeling of a fighter getting hit is the over the top vfx like in Ultimate, compared to Brawlhalla and Nick All Stars
 	It needs to actually feel like people are being hit
