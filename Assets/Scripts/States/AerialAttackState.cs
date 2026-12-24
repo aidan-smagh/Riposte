@@ -29,6 +29,8 @@ public class AerialAttackState : IFighterState
 
     public void Tick(FighterController fc)
     {
+        fc.ApplyKnockbackDecay();
+
         if (fc.Input.FastFallPressed)
         {  
             float currentGravity = fc.velocity.y < 0 ? fc.fighter.gravity * fc.fighter.moveSet.fallMultiplier : fc.fighter.gravity;

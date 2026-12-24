@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MoveData
   moveName: BackAir
   moveType: 2
-  damage: 0
-  knockbackScaling: 0
-  baseKnockback: 0
-  launchAngle: 0
-  startupTime: 0
-  activeTime: 0
-  endLag: 0
+  damage: 15
+  knockbackScaling: 0.75
+  baseKnockback: 50
+  launchAngle: 130
+  startupTime: 8
+  activeTime: 26
+  endLag: 45
   hitstunInflicted: 0
   hitboxIndices: 
   animationClip: {fileID: 1952600153744989346, guid: e256a88f731560b4ebfab4cf29d399f9, type: 3}

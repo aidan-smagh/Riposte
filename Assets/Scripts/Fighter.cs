@@ -15,6 +15,8 @@ public class Fighter : MonoBehaviour
     public int currentRollEndlag = 12;
     public float smashAttackIncrease = 1f;
 
+    public int hitstunFramesRemaining;
+
     private float damageReduction = 0.1f;
 
     public bool isInvulnerable = false;
@@ -85,6 +87,8 @@ public class Fighter : MonoBehaviour
 
     void ApplyKnockback(Fighter other, Vector2 velocity, bool enterTumble)
     {
+        if (other.hitstunFramesRemaining > 0) other.fc.ChangeState(new HitstunState());
+        
         //clear current velocities so a new hit is fresh
         other.fc.velocity = Vector2.zero;
         other.knockbackVelocity = Vector2.zero;
@@ -139,6 +143,8 @@ public class Fighter : MonoBehaviour
         }
 
         other.currentPercent += moveDamage;
+        other.hitstunFramesRemaining = move.hitstunInflicted;
+
         Vector2 direction = AngleToDirection(move.launchAngle, fc.facingRight);
         Vector2 knockbackVelocity = direction * (float)knockbackPower * knockbackPowerScaleFactor;
         ApplyKnockback(other, knockbackVelocity, enterTumble);

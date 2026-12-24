@@ -350,6 +350,8 @@ Updated the way the grabbed fighter faces when grabbed and thrown
 Day 47 (12/24/26):
 Fix mash input on grabbedstate
 Make new isGrabbed flag on fighter controller for testing in aicontroller but might be helpful for other stuff
+Add new HitstunState
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 
