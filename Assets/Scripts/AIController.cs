@@ -5,7 +5,7 @@ public class AIController : MonoBehaviour
     public AIFighterInput aiInput;
     public FighterController fighter;
 
-    float attackTimer;
+    float attackTimer = 0;
 
     void Awake()
     {
@@ -28,7 +28,8 @@ public class AIController : MonoBehaviour
 
         if (attackTimer >= 2f)
         {
-            aiInput.PressAttack();
+            //aiInput.PressAttack();
+            aiInput.PressGrab();
             attackTimer = 0f;
         }
     }

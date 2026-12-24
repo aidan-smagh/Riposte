@@ -36,7 +36,7 @@ public class GrabbedState : IFighterState
 
     public void Tick(FighterController fc)
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (fc.Input.AttackPressed)
         {
             currentInputs += 1;
         }
@@ -44,6 +44,7 @@ public class GrabbedState : IFighterState
         if (currentInputs >= inputsNeeded)
         {
             fc.ChangeState(new GroundedState());
+            grabbingFighter.ChangeState(new GroundedState());
         }
     }
 

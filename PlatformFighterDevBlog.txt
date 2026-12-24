@@ -347,6 +347,9 @@ Added throws complete with damage and knockback calculation
 A fighter with vertical knockback can be sent through the bottom of platforms now
 Updated the way the grabbed fighter faces when grabbed and thrown
 
+Day 47 (12/24/26):
+Fix mash input on grabbedstate
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 
