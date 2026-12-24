@@ -68,7 +68,6 @@ public class AirborneState : IFighterState
 
     public void Exit(FighterController fc)
     {
-        fc.currentJumps = fc.fighter.moveSet.numJumps;
         fc.canTurn = true;
     }
 

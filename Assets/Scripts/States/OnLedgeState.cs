@@ -23,6 +23,7 @@ public class OnLedgeState : IFighterState
     }
     public void Enter(FighterController fc)
     {
+        fc.currentJumps = fc.fighter.moveSet.numJumps;
         currentLockInputFrames = 0;
         fc.velocity = Vector3.zero;
         fc.DebugColor(Color.orange);

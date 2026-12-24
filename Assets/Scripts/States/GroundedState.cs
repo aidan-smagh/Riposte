@@ -36,6 +36,7 @@ public class GroundedState : IFighterState
 
         fc.velocity.y = -5f;
         fc.velocity.x = 0f;
+        fc.currentJumps = fc.fighter.moveSet.numJumps;
     }
 
     public void Tick(FighterController fc)
