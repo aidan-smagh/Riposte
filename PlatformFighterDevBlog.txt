@@ -345,6 +345,7 @@ Day 46 (12/23/26):
 Fixed the grab logic and implemented the pummel
 Added throws complete with damage and knockback calculation
 A fighter with vertical knockback can be sent through the bottom of platforms now
+Updated the way the grabbed fighter faces when grabbed and thrown
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:

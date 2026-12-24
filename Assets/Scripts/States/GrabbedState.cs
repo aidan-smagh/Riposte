@@ -3,24 +3,34 @@ using UnityEngine.InputSystem;
 
 public class GrabbedState : IFighterState
 {
-
     int inputsNeeded;
     int currentInputs;
 
-    float grabOffset = 1f;
-    Vector3 grabberPos;
+    float grabOffset;
+    FighterController grabbingFighter;
 
-    public GrabbedState(Vector3 grabberPos)
+    public GrabbedState(FighterController grabbingFighter)
     {
-        this.grabberPos = grabberPos;
+        this.grabbingFighter = grabbingFighter;
     }
 
     public void Enter(FighterController fc)
     {
         fc.DebugColor(Color.pink);
-        Vector3 pos = grabberPos;
-        pos.x = grabberPos.x += grabOffset;
-        fc.transform.position = pos;
+
+        Vector3 grabbingPos = grabbingFighter.transform.position;
+        Vector3 grabbedPos = grabbingPos;
+        grabOffset = grabbingFighter.facingRight ? 1f : -1f;
+
+        grabbedPos.x = grabbingPos.x + grabOffset;
+
+        fc.TurnedAround(!grabbingFighter.facingRight);
+        fc.facingRight = !grabbingFighter.facingRight;
+
+        fc.Controller.enabled = false;
+        fc.transform.position = grabbedPos;
+        fc.Controller.enabled = true;
+
         inputsNeeded = Mathf.Max((int)fc.GetComponent<Fighter>().currentPercent, 5);
     }
 
