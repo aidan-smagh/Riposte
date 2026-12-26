@@ -33,8 +33,9 @@ public class AIController : MonoBehaviour
 
         if (attackTimer >= 2f)
         {
-            //aiInput.PressAttack();
-            aiInput.PressGrab();
+            aiInput.Move = new Vector2(-1f, 0f);
+            aiInput.PressAttack();
+            //aiInput.PressGrab();
             attackTimer = 0f;
         }
     }

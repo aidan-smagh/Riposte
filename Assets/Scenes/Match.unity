@@ -1639,7 +1639,7 @@ MonoBehaviour:
   rollCooldown: 60
   currentRollCooldown: 60
   currentRollEndlag: 12
-  smashAttackIncrease: 0
+  smashAttackIncrease: 1
   hitstunFramesRemaining: 0
   isInvulnerable: 0
   currentPercent: 0
@@ -1679,7 +1679,10 @@ MonoBehaviour:
   grabHitbox: {fileID: 252673774}
   audioSource: {fileID: 0}
   parrySFX: {fileID: 0}
-  hitboxes: []
+  hitboxes:
+  - {fileID: 756128341}
+  - {fileID: 190094704}
+  - {fileID: 1181094928}
   fighter: {fileID: 1076516463}
   ignoredPlatform: {fileID: 0}
   canTurn: 0

@@ -12,6 +12,8 @@ public class GrabHitbox : MonoBehaviour
         grabbingFighter = this.GetComponentInParent<FighterController>();
         grabbedFighter = other.GetComponentInParent<FighterController>();
 
+        grabbingFighter.grabHitbox.SetActive(false);
+
         grabbingFighter.grabbedFighter = grabbedFighter;
 
         grabbingFighter.ChangeState(new GrabbingState());
