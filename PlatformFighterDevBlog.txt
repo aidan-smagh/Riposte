@@ -353,8 +353,8 @@ Make new isGrabbed flag on fighter controller for testing in aicontroller but mi
 Add new HitstunState
 	Fighter can still move while in this state but cant attack until it is over
 
-Day 48 (12/26/26):
-
+Day 48 (12/29/26):
+Move some stuff over to fixedUpdate
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:

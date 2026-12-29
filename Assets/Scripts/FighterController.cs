@@ -28,6 +28,8 @@ public class FighterController : MonoBehaviour
 
     [SerializeField] public List<AttackHitbox> hitboxes;
 
+    [SerializeField] private GameManager gm;
+
     public struct IgnoredPlatform
     {
         public Collider collider;
@@ -98,6 +100,7 @@ public class FighterController : MonoBehaviour
         ReadHorizontalState();
         UpdatePlatformPassThrough();
         currentState.Tick(this);
+        UpdateFighterCollisions();
     }
 
     public bool CastDown(int mask, out RaycastHit hit)
@@ -235,6 +238,24 @@ public class FighterController : MonoBehaviour
     public void clearVelocity()
     {
         velocity = Vector2.zero;
+    }
+
+    void UpdateFighterCollisions()
+    {
+        foreach (var go in gm.fighters)
+        {
+            if (go == null) continue;
+            var other = go.GetComponent<FighterController>();
+            if (other == this || other == null) continue;
+            bool phase = ShouldPhaseThrough(other);
+            Physics.IgnoreCollision(controller, other.controller, phase);
+        }
+    }
+
+    bool ShouldPhaseThrough(FighterController other)
+    {
+        return currentState is RollState || other.currentState is RollState
+        || currentState is OnLedgeState || other.currentState is OnLedgeState;
     }
 
     private void ApplyAnimationOverrides(AnimatorOverrideController oc)

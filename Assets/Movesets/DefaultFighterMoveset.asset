@@ -54,6 +54,7 @@ MonoBehaviour:
   backThrow: {fileID: 0}
   pummel: {fileID: 11400000, guid: 9b904ddf643484486bbc1096f40f8bc5, type: 2}
   dashAttack: {fileID: 0}
+  ledgeTrump: {fileID: 11400000, guid: a1a504288427b074980ef56b5815917c, type: 2}
   weight: 100
   runSpeed: 12
   fallMultiplier: 2.5

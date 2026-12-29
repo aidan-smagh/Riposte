@@ -17,7 +17,7 @@ public class GameManager : MonoBehaviour
 
     TextMeshProUGUI timerTmpText;
 
-    GameObject[] fighters;
+    public GameObject[] fighters;
 
     Dictionary<Fighter, TextMeshProUGUI> fighterPercents = new Dictionary<Fighter, TextMeshProUGUI>();
 

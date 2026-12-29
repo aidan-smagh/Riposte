@@ -39,6 +39,8 @@ public class MovesetData : ScriptableObject
 
     public MoveData dashAttack;
 
+    public MoveData ledgeTrump;
+
     [Header("Stats")]
     public float weight;
     public float runSpeed;
