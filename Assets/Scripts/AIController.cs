@@ -20,7 +20,7 @@ public class AIController : MonoBehaviour
             aiInput.Move = new Vector2(-0.3f, 0f);
     }
 
-    void Update()
+    void FixedUpdate()
     {
         aiInput.ClearPressed();
 

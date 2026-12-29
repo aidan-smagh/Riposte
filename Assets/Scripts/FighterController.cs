@@ -86,15 +86,18 @@ public class FighterController : MonoBehaviour
 
     void Update()
     {
-        ReadHorizontalState();
-        UpdatePlatformPassThrough();
-        currentState.Tick(this);
-
         if (fighter.isInvulnerable)
         {
             invulnerableFlash = !invulnerableFlash;
             DebugColor(invulnerableFlash ? Color.gray : Color.white);
         }
+    }
+
+    void FixedUpdate()
+    {
+        ReadHorizontalState();
+        UpdatePlatformPassThrough();
+        currentState.Tick(this);
     }
 
     public bool CastDown(int mask, out RaycastHit hit)

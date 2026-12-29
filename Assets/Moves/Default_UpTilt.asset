@@ -18,9 +18,9 @@ MonoBehaviour:
   knockbackScaling: 0.85
   baseKnockback: 60
   launchAngle: 90
-  startupTime: 0
-  activeTime: 0
-  endLag: 0
+  startupTime: 6
+  activeTime: 15
+  endLag: 36
   hitstunInflicted: 0
   hitboxIndices: 000000000100000002000000i
   animationClip: {fileID: -623603649343465320, guid: a47e65dda5ff17a419afafc436617a36, type: 3}
