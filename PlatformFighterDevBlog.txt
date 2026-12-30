@@ -359,9 +359,14 @@ Implement ledgetrumping
 Add a method to selectively turn off fighter vs fighter collision under certain states
 Updated frame counting method in GroundedAttackState and AerialAttackState to follow the same style as blockstate
 Down throw into fair works
+Added SpecialLookup to fightercontroller for special attack lookups
+	Going to add special functionality tomorrow  
 ***At what point do i start to work on the art side?
 	Its not worth messing with frame timings too much since the animations arent final and frame timings need to match up with animations
 
+Day 49 (12/30/26):
+States now read the velocity assigned to a move and applies it to the fighters overall velocity
+Created new FreefallState coupled with a sendToFreefall bool on movedata 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:
 

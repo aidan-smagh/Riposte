@@ -122,7 +122,8 @@ public class GroundedState : IFighterState
         if (fc.Input.SpecialPressed)
         {
             MoveData move = fc.fighter.moveSet.specials[(int)fc.SpecialLookup(fc.Input.Move, fc)];
-            fc.ChangeState(new GroundedAttackState(move));
+            if (move.velocityY > 0f) fc.ChangeState(new AerialAttackState(move));
+            else fc.ChangeState(new GroundedAttackState(move));
             return;
         }
 

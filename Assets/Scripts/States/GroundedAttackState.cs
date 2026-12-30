@@ -52,6 +52,13 @@ public class GroundedAttackState : IFighterState
                     {
                         fc.hitboxes[i].Activate(move);
                     }
+
+                    if (move.velocityX != 0f || move.velocityY != 0f)
+                    {
+                        float dir = fc.facingRight ? 1f : -1f;
+                        fc.velocity = new Vector3(move.velocityX * dir, move.velocityY, 0f);
+                    }
+                    
                     SetPhase(fc, AttackPhase.Active);
                 }
                 break;

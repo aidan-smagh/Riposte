@@ -31,4 +31,7 @@ public class MoveData : ScriptableObject
     [Header("SelfMovement")]
     public float velocityX;
     public float velocityY;
+
+    [Header("Extra")]
+    public bool sendToFreefall;
 }

@@ -18,11 +18,12 @@ MonoBehaviour:
   knockbackScaling: 0.8
   baseKnockback: 10
   launchAngle: 80
-  startupTime: 0
-  activeTime: 0
-  endLag: 0
-  hitstunInflicted: 0
+  startupTime: 3
+  activeTime: 12
+  endLag: 16
+  hitstunInflicted: 10
   hitboxIndices: 
   animationClip: {fileID: 0}
   velocityX: 0
   velocityY: 15
+  sendToFreefall: 1
