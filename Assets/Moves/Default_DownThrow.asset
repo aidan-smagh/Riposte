@@ -16,7 +16,7 @@ MonoBehaviour:
   moveType: 4
   damage: 12
   knockbackScaling: 0.75
-  baseKnockback: 60
+  baseKnockback: 100
   launchAngle: 60
   startupTime: 0
   activeTime: 0
