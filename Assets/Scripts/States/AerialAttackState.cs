@@ -3,9 +3,6 @@ using UnityEngine;
 public class AerialAttackState : IFighterState
 {
     MoveData move;
-    int startupFrames;
-    int activeFrames;
-    int endLagFrames;
     int phaseFrame = 0;
     private float horizontalInputDampening = 0.75f;
 
@@ -15,9 +12,6 @@ public class AerialAttackState : IFighterState
     public AerialAttackState(MoveData move)
     {
         this.move = move;
-        this.startupFrames = move.startupTime;
-        this.activeFrames = move.activeTime;
-        this.endLagFrames = move.endLag;
     }
 
     public void Enter(FighterController fc)
@@ -53,6 +47,7 @@ public class AerialAttackState : IFighterState
             case AttackPhase.Startup:
                 if (phaseFrame >= move.startupTime)
                 {
+                    fc.DebugColor(Color.white);
                     foreach (int i in move.hitboxIndices)
                     {
                         fc.hitboxes[i].Activate(move);
@@ -64,7 +59,7 @@ public class AerialAttackState : IFighterState
             case AttackPhase.Active:
                 if (phaseFrame >= move.activeTime)
                 {
-                    fc.DebugColor(Color.white);
+                    fc.DebugColor(Color.magenta);
                     foreach (int i in move.hitboxIndices)
                     {
                         fc.hitboxes[i].Deactivate(move);

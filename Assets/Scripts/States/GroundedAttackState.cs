@@ -3,9 +3,6 @@ using UnityEngine;
 public class GroundedAttackState : IFighterState
 {
     MoveData move;
-    int startupFrames;
-    int activeFrames;
-    int endLagFrames;
     int phaseFrame = 0;
     
     int maxChargeFrames = 60;
@@ -17,9 +14,6 @@ public class GroundedAttackState : IFighterState
     public GroundedAttackState(MoveData move)
     {
         this.move = move;
-        this.startupFrames = move.startupTime;
-        this.activeFrames = move.activeTime;
-        this.endLagFrames = move.endLag;
     }
 
     public void Enter(FighterController fc)
@@ -53,6 +47,7 @@ public class GroundedAttackState : IFighterState
             case AttackPhase.Startup:
                 if (phaseFrame >= move.startupTime)
                 {
+                    fc.DebugColor(Color.white);
                     foreach (int i in move.hitboxIndices)
                     {
                         fc.hitboxes[i].Activate(move);
@@ -64,7 +59,7 @@ public class GroundedAttackState : IFighterState
             case AttackPhase.Active:
                 if (phaseFrame >= move.activeTime)
                 {
-                    fc.DebugColor(Color.white);
+                    fc.DebugColor(Color.magenta);
                     foreach (int i in move.hitboxIndices)
                     {
                         fc.hitboxes[i].Deactivate(move);
@@ -88,6 +83,11 @@ public class GroundedAttackState : IFighterState
     {
         fc.fighter.smashAttackIncrease = 1f;
         fc.animator.speed = 1;
+
+        foreach (int i in move.hitboxIndices)
+        {
+            fc.hitboxes[i].Deactivate(move);
+        }
     }
 
     private void SetPhase(FighterController fc, AttackPhase newPhase)
