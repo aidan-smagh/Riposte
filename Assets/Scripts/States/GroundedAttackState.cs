@@ -6,10 +6,13 @@ public class GroundedAttackState : IFighterState
     int startupFrames;
     int activeFrames;
     int endLagFrames;
-    int currentFrameCount = 0;
+    int phaseFrame = 0;
     
     int maxChargeFrames = 60;
     int currentChargeFrames = 0;
+
+    private enum AttackPhase { Startup, Active, Endlag }
+    private AttackPhase phase;
 
     public GroundedAttackState(MoveData move)
     {
@@ -21,12 +24,14 @@ public class GroundedAttackState : IFighterState
 
     public void Enter(FighterController fc)
     {
-        fc.DebugColor(Color.black);
+        //fc.DebugColor(Color.black);
         fc.canMove = false;
 
         fc.fighter.ClearHitTargets();
         fc.animator.Play(move.moveName, 0, 0f);
         fc.clearVelocity();
+
+        SetPhase(fc, AttackPhase.Startup);
     }
 
     public void Tick(FighterController fc)
@@ -43,37 +48,51 @@ public class GroundedAttackState : IFighterState
         }
         else fc.animator.speed = 1;
 
-        if (currentFrameCount < startupFrames) 
+        switch(phase)
         {
-            currentFrameCount++;
-            return;
-        }
-        else if (currentFrameCount == startupFrames)
-        {
-            foreach (int i in move.hitboxIndices)
-            {
-                fc.hitboxes[i].Activate(move);
-            }
-        }
-        else if (currentFrameCount == activeFrames)
-        {
-            foreach (int i in move.hitboxIndices)
-            {
-                fc.hitboxes[i].Deactivate(move);
-            }
-        }
-        else if (currentFrameCount >= endLagFrames)
-        {
-            fc.ChangeState(new GroundedState());
-            return;
+            case AttackPhase.Startup:
+                if (phaseFrame >= move.startupTime)
+                {
+                    foreach (int i in move.hitboxIndices)
+                    {
+                        fc.hitboxes[i].Activate(move);
+                    }
+                    SetPhase(fc, AttackPhase.Active);
+                }
+                break;
+
+            case AttackPhase.Active:
+                if (phaseFrame >= move.activeTime)
+                {
+                    fc.DebugColor(Color.white);
+                    foreach (int i in move.hitboxIndices)
+                    {
+                        fc.hitboxes[i].Deactivate(move);
+                    }
+                    SetPhase(fc, AttackPhase.Endlag);
+                }
+                break;
+
+            case AttackPhase.Endlag:
+                if (phaseFrame >= move.endLag)
+                {
+                    fc.ChangeState(new GroundedState());
+                }
+                break;
         }
 
-        currentFrameCount++;
+        phaseFrame++;
     }
 
     public void Exit(FighterController fc)
     {
         fc.fighter.smashAttackIncrease = 1f;
         fc.animator.speed = 1;
+    }
+
+    private void SetPhase(FighterController fc, AttackPhase newPhase)
+    {
+        phase = newPhase;
+        phaseFrame = 0;
     }
 }

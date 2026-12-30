@@ -357,6 +357,7 @@ Day 48 (12/29/26):
 Move some stuff over to fixedUpdate
 Implement ledgetrumping
 Add a method to selectively turn off fighter vs fighter collision under certain states
+Updated frame counting method in GroundedAttackState and AerialAttackState to follow the same style as blockstate
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Backlog:

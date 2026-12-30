@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class BlockState : IFighterState
 {
-
     private enum BlockPhase { Startup, Hold, Exit }
 
     private const int StartupFrames = 4;

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LedgeTrump
   m_EditorClassIdentifier: Assembly-CSharp::MoveData
   moveName: 
-  moveType: 0
+  moveType: 7
   damage: 0
   knockbackScaling: 0.1
   baseKnockback: 60
@@ -21,7 +21,7 @@ MonoBehaviour:
   startupTime: 0
   activeTime: 0
   endLag: 0
-  hitstunInflicted: 0
+  hitstunInflicted: 24
   hitboxIndices: 
   animationClip: {fileID: 0}
   velocityX: 0

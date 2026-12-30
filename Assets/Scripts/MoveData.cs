@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewMove", menuName = "Fighter/Move")]
 public class MoveData : ScriptableObject
 {
-    public enum MoveType{ Smash, Tilt, Aerial, DashAttack, Throw, Special, Jab }
+    public enum MoveType{ Smash, Tilt, Aerial, DashAttack, Throw, Special, Jab, Other }
     [System.NonSerialized] public int animationHash;
     public void OnEnable() => animationHash = Animator.StringToHash(moveName);
 

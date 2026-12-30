@@ -6,8 +6,11 @@ public class AerialAttackState : IFighterState
     int startupFrames;
     int activeFrames;
     int endLagFrames;
-    int currentFrameCount = 0;
+    int phaseFrame = 0;
     private float horizontalInputDampening = 0.75f;
+
+    private enum AttackPhase { Startup, Active, Endlag }
+    private AttackPhase phase;
 
     public AerialAttackState(MoveData move)
     {
@@ -19,12 +22,14 @@ public class AerialAttackState : IFighterState
 
     public void Enter(FighterController fc)
     {
-        fc.DebugColor(Color.white);
+        //fc.DebugColor(Color.white);
         fc.canTurn = false;
 
         fc.fighter.ClearHitTargets();
         fc.animator.Play(move.moveName, 0, 0f);
         //fc.clearVelocity();
+
+        SetPhase(fc, AttackPhase.Startup);
     }
 
     public void Tick(FighterController fc)
@@ -43,30 +48,40 @@ public class AerialAttackState : IFighterState
 
         HandleMove(fc);
 
-        if (currentFrameCount < startupFrames) 
+        switch(phase)
         {
-            currentFrameCount++;
-            return;
+            case AttackPhase.Startup:
+                if (phaseFrame >= move.startupTime)
+                {
+                    foreach (int i in move.hitboxIndices)
+                    {
+                        fc.hitboxes[i].Activate(move);
+                    }
+                    SetPhase(fc, AttackPhase.Active);
+                }
+                break;
+            
+            case AttackPhase.Active:
+                if (phaseFrame >= move.activeTime)
+                {
+                    fc.DebugColor(Color.white);
+                    foreach (int i in move.hitboxIndices)
+                    {
+                        fc.hitboxes[i].Deactivate(move);
+                    }
+                    SetPhase(fc, AttackPhase.Endlag);
+                }
+                break;
+            
+            case AttackPhase.Endlag:
+                if (phaseFrame >= move.endLag)
+                {
+                    fc.ChangeState(new AirborneState(fc.facingRight));
+                    return;
+                }
+                break;
         }
-        else if (currentFrameCount == startupFrames)
-        {
-            foreach (int i in move.hitboxIndices)
-            {
-                fc.hitboxes[i].Activate(move);
-            }
-        }
-        else if (currentFrameCount == activeFrames)
-        {
-            foreach (int i in move.hitboxIndices)
-            {
-                fc.hitboxes[i].Deactivate(move);
-            }
-        }
-        else if (currentFrameCount >= endLagFrames)
-        {
-            fc.ChangeState(new AirborneState(fc.facingRight));
-            return;
-        }
+        phaseFrame++;
 
         if (fc.IsGrounded && fc.velocity.y <= 0f)
         {
@@ -74,7 +89,6 @@ public class AerialAttackState : IFighterState
             return;
         }
 
-        currentFrameCount++;
     }
 
     public void Exit(FighterController fc)
@@ -93,5 +107,11 @@ public class AerialAttackState : IFighterState
             fc.velocity.x = Mathf.MoveTowards(fc.velocity.x, target, fc.fighter.moveSet.airAccel * Time.deltaTime);
         Vector3 knockback = new Vector3(fc.fighter.knockbackVelocity.x, fc.fighter.knockbackVelocity.y, 0f);
         fc.Controller.Move((fc.velocity + knockback) * Time.deltaTime);
+    }
+
+    private void SetPhase(FighterController fc, AttackPhase newPhase)
+    {
+        phase = newPhase;
+        phaseFrame = 0;
     }
 }
