@@ -69,7 +69,13 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        if (gameOver == true) return;
+        if (gameOver == true)
+        {
+            Debug.Log("game over");
+
+            //TODO: switch scene to the results screen
+            Time.timeScale = 0;
+        }
 
         foreach (var fighter in fighters)
         {
@@ -82,6 +88,7 @@ public class GameManager : MonoBehaviour
         }
 
         DisplayTime(timeRemaining);
+        
         foreach (var entry in fighterPercents)
         {
             if (entry.Key == null) continue;
@@ -104,18 +111,16 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        if (!isTimerRunning) return;
+        if (!isTimerRunning) gameOver = true;
 
         if (timeRemaining > 0)
         {
             timeRemaining -= Time.deltaTime;
-            //DisplayTime(timeRemaining);
         }
         else
         {
             timeRemaining = 0;
             isTimerRunning = false;
-            //DisplayTime(timeRemaining);
         }
     }
 

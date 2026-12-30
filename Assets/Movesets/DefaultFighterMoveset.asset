@@ -32,6 +32,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 81497feddc65b4811be3980e755cfdce, type: 2}
   - {fileID: 11400000, guid: 1559f7f3ecb654c26974a3d23d28ac19, type: 2}
   - {fileID: 11400000, guid: 8497b3bce89fe456485afbea0c852610, type: 2}
+  specials:
+  - {fileID: 11400000, guid: 57fc56bab0ebfdf45b3dd4df82b9e7c6, type: 2}
+  - {fileID: 11400000, guid: 39ef0ec6cdccaf844a76cb218ef80f9f, type: 2}
+  - {fileID: 11400000, guid: f5300e9a496d54b4d8fedd9afa3b19ae, type: 2}
+  - {fileID: 11400000, guid: 19562a002bb61ca4c9e3d9d39f83e194, type: 2}
   jab: {fileID: 0}
   forwardSmash: {fileID: 11400000, guid: 1745ccad8e342dd48bebbc41cbf13969, type: 2}
   downSmash: {fileID: 11400000, guid: f587ff5e60ab1994b9d9e4bbc8da8283, type: 2}
@@ -44,10 +49,10 @@ MonoBehaviour:
   upAir: {fileID: 11400000, guid: affea7194d6afd44b82e52362f2f4ad0, type: 2}
   downAir: {fileID: 11400000, guid: f62ad6b9089e053459162797711a98b6, type: 2}
   neutralAir: {fileID: 11400000, guid: 01489f78ad472154e8e19e0e57c92a1f, type: 2}
-  upSpecial: {fileID: 0}
-  sideSpecial: {fileID: 0}
-  downSpecial: {fileID: 0}
-  neutralSpecial: {fileID: 0}
+  upSpecial: {fileID: 11400000, guid: 39ef0ec6cdccaf844a76cb218ef80f9f, type: 2}
+  sideSpecial: {fileID: 11400000, guid: 57fc56bab0ebfdf45b3dd4df82b9e7c6, type: 2}
+  downSpecial: {fileID: 11400000, guid: f5300e9a496d54b4d8fedd9afa3b19ae, type: 2}
+  neutralSpecial: {fileID: 11400000, guid: 19562a002bb61ca4c9e3d9d39f83e194, type: 2}
   upThrow: {fileID: 0}
   downThrow: {fileID: 0}
   forwardThrow: {fileID: 0}

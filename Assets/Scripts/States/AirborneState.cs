@@ -40,6 +40,13 @@ public class AirborneState : IFighterState
             return;
         }
 
+        if (fc.Input.SpecialPressed)
+        {
+            MoveData move = fc.fighter.moveSet.specials[(int)fc.SpecialLookup(fc.Input.Move, fc)];
+            fc.ChangeState(new AerialAttackState(move));
+            return;
+        }
+
         if (fc.Input.JumpDown && fc.currentJumps > 0)
         {
             fc.velocity.y = Mathf.Sqrt(fc.fighter.moveSet.jumpHeight * -2f * fc.fighter.gravity);

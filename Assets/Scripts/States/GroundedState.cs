@@ -119,6 +119,13 @@ public class GroundedState : IFighterState
             return;
         }
 
+        if (fc.Input.SpecialPressed)
+        {
+            MoveData move = fc.fighter.moveSet.specials[(int)fc.SpecialLookup(fc.Input.Move, fc)];
+            fc.ChangeState(new GroundedAttackState(move));
+            return;
+        }
+
         if (fc.Input.GrabPressed)
         {
             EnableGrabHitbox(fc);

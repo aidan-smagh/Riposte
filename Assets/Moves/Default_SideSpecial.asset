@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8f3bf9aaa3ee66d45be578df1e51eec4, type: 3}
-  m_Name: Default_Up_Special
+  m_Name: Default_SideSpecial
   m_EditorClassIdentifier: Assembly-CSharp::MoveData
-  moveName: UpSpecial
-  moveType: 5
-  damage: 10
-  knockbackScaling: 0.8
-  baseKnockback: 10
-  launchAngle: 80
+  moveName: 
+  moveType: 0
+  damage: 0
+  knockbackScaling: 0
+  baseKnockback: 0
+  launchAngle: 0
   startupTime: 0
   activeTime: 0
   endLag: 0
@@ -25,4 +25,4 @@ MonoBehaviour:
   hitboxIndices: 
   animationClip: {fileID: 0}
   velocityX: 0
-  velocityY: 15
+  velocityY: 0

@@ -17,11 +17,11 @@ MonoBehaviour:
   damage: 12
   knockbackScaling: 0.75
   baseKnockback: 100
-  launchAngle: 60
+  launchAngle: 80
   startupTime: 0
   activeTime: 0
   endLag: 0
-  hitstunInflicted: 0
+  hitstunInflicted: 24
   hitboxIndices: 
   animationClip: {fileID: 0}
   velocityX: 0

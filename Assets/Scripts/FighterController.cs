@@ -59,6 +59,8 @@ public class FighterController : MonoBehaviour
 
     private bool invulnerableFlash = false;
 
+    public enum Special { SideSpecial, UpSpecial, DownSpecial, NeutralSpecial }
+
     void Awake()
     {
         controls = new FighterControls();
@@ -256,6 +258,17 @@ public class FighterController : MonoBehaviour
     {
         return currentState is RollState || other.currentState is RollState
         || currentState is OnLedgeState || other.currentState is OnLedgeState;
+    }
+
+    public Special SpecialLookup(Vector2 specialInput, FighterController fc)
+    {
+        const float threshold = 0.4f;
+
+        if (Mathf.Abs(specialInput.y) < threshold && Mathf.Abs(specialInput.x) < threshold) return Special.NeutralSpecial;
+        
+        if (Mathf.Abs(specialInput.y) > Mathf.Abs(specialInput.x))
+            return specialInput.y > threshold ? Special.UpSpecial : Special.DownSpecial;
+        return Special.SideSpecial;
     }
 
     private void ApplyAnimationOverrides(AnimatorOverrideController oc)
